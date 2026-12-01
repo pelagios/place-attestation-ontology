@@ -221,6 +221,7 @@ spreadsheets/survey-example
 annotations
 tei
 tables-of-places
+places-in-a-text
 tools
 ```
 

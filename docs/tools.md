@@ -571,6 +571,11 @@ the page, under *Scope of the lookups*, in four parts:
 - **Only these sources**: the WHG sources to look in, sent as their
   namespaces. Nothing chosen means every source. Unlike the other parts,
   the sources narrow WHG's search itself.
+  Choose a single source to look in only that gazetteer's records, such as
+  Pleiades for ancient places: WHG holds many gazetteers, and by default its
+  best ten answers to a search can all be from others. On the command line
+  this part of the Scope is `lookup --sources pl` (the other parts are the
+  page's).
 
 **Done** goes back to the step. **Clear the Scope** sets it back to nothing.
 

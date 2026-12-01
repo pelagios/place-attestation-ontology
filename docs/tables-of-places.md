@@ -32,6 +32,10 @@ add to.
   column, `name`. On the command line, save the list as a CSV file headed
   `name`.
 
+A JSON file of your own that is not GeoJSON (an index kept in its own shape of
+JSON, say) is not read: it is refused, with the reason. Write its rows out as a
+CSV file first; [An index of places in a text](places-in-a-text.md) shows how.
+
 A IIIF Georeference Annotation, as [Allmaps](https://allmaps.org) makes them,
 is refused if it is dropped on its own, and the message says why: it places a
 map image on the earth, and is a map's georeference, not a dataset of places.
@@ -147,7 +151,7 @@ addresses. Every column is matched to exactly one of these:
 | Choice | What it means |
 |---|---|
 | Name | The place's name: its label, and a name the table attests |
-| Alternative names | Other names; several in one cell separated by `;` or `\|`, or a list in GeoJSON |
+| Alternative names | Other names; several in one cell separated by `;` or `\|`, or a list in GeoJSON. One has the language it is written with after an `@` (`Livorno@it`), and none otherwise: the *Language of the name* column is the name's only, since other names are so often in other languages |
 | Latitude, Longitude | A point, in decimal degrees |
 | Point or shape, as WKT text | A geometry in Well-Known Text |
 | Point or shape, as GeoJSON | A GeoJSON geometry written out in the cell |
@@ -157,6 +161,7 @@ addresses. Every column is matched to exactly one of these:
 | Kind of place | A type; several in one cell separated by `;` or `\|` |
 | Language of the name | A language code, such as `en`, `la` or `grc` |
 | Source | The source the row comes from: a title, or a web address |
+| Where in the source | Where in that source the row's statement is found: a page, a folio, a passage such as `7.praef.4`. Guessed from a heading of `locator`, `locus`, `passage` or `folio` |
 | Date, as the source writes it | The date in the source's own words |
 | Earliest date, Latest date | A year (such as `-0500` or `1066`) or an ISO date |
 | Region it lies in | A region the place lies in, such as its parish or county, at a level (see [The regions a place lies in](#the-regions-a-place-lies-in)) |
@@ -341,6 +346,12 @@ base `https://example.org/demo/`, it gives two places.
 *Alpha again* (row 4), each with its own point; as the names differ, its label
 is `a`, and the report warns: `"a": Alpha / Alpha again`.
 `https://example.org/demo/place/b`, *Beta*, has one.
+
+Because the rows' names differ, the label is the id, and the id is what is first
+sent to a gazetteer when the place is looked up. So where you use this option
+with names in more than one language, make each id the name you want as the
+label. [An index of places in a text](places-in-a-text.md) follows a table of
+this kind through to Pleiades.
 
 ### A column of gazetteer ids
 
@@ -565,6 +576,7 @@ without being asked for.
 | Kind of place | A **type** (with its address, when the value is a web address) |
 | Language of the name | The name's **language** |
 | Source | The citation's **source**; with no source, the file is cited, with the row ("row 2", "feature 3") as the locator |
+| Where in the source | The citation's **locator**; with no source, it follows the row ("row 2, 7.praef.4") |
 | Date; earliest and latest dates | The **timespan**: the date in the source's words, the earliest start, the latest end |
 | Region it lies in, or regions split into levels | With a base address, regions of your own, and a **ContainedIn** relation to the narrowest; without one, a note |
 | Anything else | The attestation's **notes** |
