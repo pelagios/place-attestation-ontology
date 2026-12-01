@@ -113,8 +113,8 @@ permission for the lookup then (see {ref}`the WHG token <the-whg-token>`).
 column, three examples of it, and what it will be read as. Check it before you go
 on:
 
-```{image} _static/places-in-a-text-columns.png
-:alt: The page's table "Which column holds what" for the table of the example. Each column has three examples and a choice of what it is read as: id as Place id, name as Name, language as Language of the name, source as Source, locator as Where in the source. Below it, the reading option "Rows with the same id are one place" is ticked.
+```{image} _static/places-in-a-text-columns.jpg
+:alt: Step 1 of Map your data, with the workflow's steps listed beside it. The table "Which column holds what" for the table of the example. Each column has three examples and a choice of what it is read as: id as Place id, name as Name, language as Language of the name, source as Source, locator as Where in the source. Below it, the reading option "Rows with the same id are one place" is ticked.
 ```
 
 Tick **Rows with the same id are one place**: several rows have the same id, and
@@ -153,8 +153,8 @@ suggestions, and **a suggestion is a claim by no one until you decide**. For eac
 place the review shows each Pleiades record with its number, its names, its kind
 of place, its licence and, where Pleiades gives it, its position:
 
-```{image} _static/places-in-a-text-review.png
-:alt: The match review for the place Alexandria. The first Pleiades record is shown with its names, its kinds of place, WHG's score, its licence (CC-BY-3.0) and its address, under four buttons: Same place, Not this one, Different places and Flag.
+```{image} _static/places-in-a-text-review.jpg
+:alt: Step 5 of Map your data, with the workflow's steps listed beside it. The match review for the place Alexandria, at 21 of 27 places reviewed. The first Pleiades record is shown with its names, its kinds of place, WHG's score, its licence (CC-BY-3.0) and its address, under four buttons: Same place, Not this one, Different places and Flag.
 ```
 
 Some things to look for:
@@ -198,7 +198,7 @@ place that now has a location, and its card gives its names, its sources and
 the statements about it:
 
 ```{image} _static/places-in-a-text-map.jpg
-:alt: The map of the places in Chora, zoomed in on the River Nile's point, which lies near Lake Kivu. The place's card is to the left of the map: its names in Latin and Greek, and its sources, which include the World Historical Gazetteer.
+:alt: Step 10 of Map your data: the map of the places in Chora, with the workflow's steps listed beside it. The 27 places are listed, 21 with a location, and the points lie around the Mediterranean, in Mesopotamia, in the Congo region and in the Indian Ocean.
 ```
 
 The map of the whole dataset comes *after* the matches are decided, so it is a
@@ -208,13 +208,22 @@ a representative point in Pleiades, and WHG gives that one point: the River Nile
 here is a point near Lake Kivu. Look at the places that sit where you would not
 expect them and go back a step if you want to change a decision.
 
-**To choose between candidates on a map**, open a place's card in the map and
-press **Find in a gazetteer…**. The panel says what it will send (the name and its
+**To choose between candidates on a map**, open a place's card in the map (find
+it by name in the list of places) and press **Find in a gazetteer…**. The panel says what it will send (the name and its
 language, and where it looks) before it sends anything. It then draws each
 candidate as a numbered marker on the map, listed in order of distance from the
 place's own location, and nothing is chosen for you: a marker is a suggestion
 until you adopt it. The Scope of the workflow, Pleiades in this example, applies
 here too.
+
+```{image} _static/places-in-a-text-candidates.jpg
+:alt: The map in step 10 after looking Alexandria up from its card. Ten numbered markers, the candidates, lie between Egypt and Afghanistan. The card on the left lists candidate 1, a Pleiades record in Afghanistan, with the label "same spelling".
+```
+
+For Alexandria, which has no location of its own, the ten Pleiades candidates
+are spread from Egypt to Afghanistan, and the first of them, the one that matches
+the spelling exactly, is in Afghanistan. A list of names and scores does not show
+that; the map does. This is also why the page never accepts such a place in bulk.
 
 **Step 11: write the results out.** The format beside **Convert** starts as a
 spreadsheet that summarises your decisions; choose the format you want in the
