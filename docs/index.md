@@ -97,6 +97,9 @@ gives you three things.
   alongside other people's evidence about the same places without either
   overwriting the other, and a reader can always ask *who says so, and when?*
 
+PLATO tools can also place your own picture of a map on the world map: see
+[georeferencing a map](tools.md#georeference-a-map).
+
 This guide shows how to put your data into that shape. You do not need to
 know anything about ontologies, JSON or linked data: if you can fill in a
 spreadsheet, you can use PLATO.
