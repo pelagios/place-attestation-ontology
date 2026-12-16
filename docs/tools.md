@@ -19,7 +19,8 @@ To use it, open the page and drop a file on it (or choose one), then press
 earlier version…**, or choose what to prepare for publishing and press
 **Prepare**. **Show on the map** opens Chora, which shows a dataset's places
 on a map and adds the locations you draw there: see
-[placing on the map](#chora).
+[placing on the map](#chora). **Georeference a map** places a picture of a map
+of your own on the world map: see [georeferencing a map](#georeference-a-map).
 Not sure where to start? [Methodos](#methodos) leads you through a whole
 workflow, step by step, from three questions.
 
@@ -1173,6 +1174,41 @@ kinds of place, years and sources, and to its Where when the place's own
 regions and countries give none. The WHG token is given here as in the
 lookup panel (see [the WHG token](#the-whg-token)).
 
+(georeference-a-map)=
+## Georeference a map
+
+**Georeference a map** (its card under *Identify and locate*, or
+[straight to it](https://plato.pelagios.org/tools/#georef)) places a picture
+of a map on the world map. This is called *georeferencing*: saying where on the
+earth each part of the picture belongs. It is experimental.
+
+1. **Choose the image.** A scan or photograph on your computer (PNG, JPEG,
+   WebP or TIFF, up to about 100 megapixels), or a map on Wikimedia Commons,
+   which is fetched from there once you allow it. A file of your own is read in
+   your browser and sent nowhere.
+2. **Place control points.** A *control point* is one spot marked twice: on
+   the image and on the world map. You can instead find it by its name in the
+   World Historical Gazetteer, choosing among the places found. That needs your
+   permission, your token and a [Scope](#scope) saying where to look. Once the
+   fit has a few points, you can also ask for the gazetteer's places near a
+   click.
+3. **Choose the fit**, the way the picture is made to match the world:
+   *Helmert* turns, scales and moves it (two points or more); *affine* also
+   stretches and shears it (three or more); a *thin plate spline* bends it to
+   pass through every point (three or more).
+4. **Check the points.** Each one is listed with how far the fit misses it, in
+   metres, and the point to doubt is named.
+5. **Save your files.** Among them are the control points (CSV, which can be
+   read back), a georeference record, a world file for mapping software (GIS),
+   a GeoTIFF, web map tiles (PMTiles), and a PLATO dataset, also as Linked
+   Places Format. Which are offered depends on the fit.
+
+In the PLATO dataset each control point is a statement about a place: where it
+is, citing the map, with its position on the image.
+
+To draw or trace places from a map that is already georeferenced, use
+[Chora](#tracing-from-a-historical-map) instead.
+
 ## Publishing your dataset
 
 Publishing a dataset means giving it addresses that will still work in
@@ -1513,7 +1549,7 @@ a workflow:
    addresses of their own, the base address they are given under (see
    [below](#methodos-base-address)).
 
-The same answers always give the same workflow. Eight workflows exist so far:
+The same answers always give the same workflow. Nine workflows exist so far:
 
 | You have | You want | The workflow |
 |---|---|---|
@@ -1526,6 +1562,7 @@ The same answers always give the same workflow. Eight workflows exist so far:
 | A list of place names, or a dataset already in a PLATO format | A match of two datasets | [Match two datasets](#methodos-match-two-datasets) |
 | A map image | Places on a map, each identified in a gazetteer | [Trace a historical map](#methodos-trace-a-historical-map) |
 | A map image | A citable, published dataset | Trace a historical map, with its publishing steps |
+| A map image | Place a map image on the world map | [Place a map image on the world map](#georeference-a-map) |
 | A list of place names, or a dataset already in a PLATO format | A map image for Wikipedia or Commons | [Make an open map](#methodos-make-an-open-map) |
 
 Once the questions are answered, the workflow's steps are listed, with any
