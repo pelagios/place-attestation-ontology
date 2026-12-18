@@ -1182,29 +1182,113 @@ lookup panel (see [the WHG token](#the-whg-token)).
 of a map on the world map. This is called *georeferencing*: saying where on the
 earth each part of the picture belongs. It is experimental.
 
-1. **Choose the image.** A scan or photograph on your computer (PNG, JPEG,
-   WebP or TIFF, up to about 100 megapixels), or a map on Wikimedia Commons,
-   which is fetched from there once you allow it. A file of your own is read in
-   your browser and sent nowhere.
-2. **Place control points.** A *control point* is one spot marked twice: on
-   the image and on the world map. You can instead find it by its name in the
-   World Historical Gazetteer, choosing among the places found. That needs your
-   permission, your token and a [Scope](#scope) saying where to look. Once the
-   fit has a few points, you can also ask for the gazetteer's places near a
-   click.
-3. **Choose the fit**, the way the picture is made to match the world:
-   *Helmert* turns, scales and moves it (two points or more); *affine* also
-   stretches and shears it (three or more); a *thin plate spline* bends it to
-   pass through every point (three or more).
-4. **Check the points.** Each one is listed with how far the fit misses it, in
-   metres, and the point to doubt is named.
-5. **Save your files.** Among them are the control points (CSV, which can be
-   read back), a georeference record, a world file for mapping software (GIS),
-   a GeoTIFF, web map tiles (PMTiles), and a PLATO dataset, also as Linked
-   Places Format. Which are offered depends on the fit.
+<!-- The layout is being redesigned (tabs for Map image and World map, a right-hand column, output panels as dialogs). Control names and screenshots below are to be checked against the live page when it lands. -->
 
-In the PLATO dataset each control point is a statement about a place: where it
-is, citing the map, with its position on the image.
+### Starting
+
+1. **Load a map.** Choose a PNG, JPEG, WebP or TIFF on your computer (up to
+   about 100 megapixels), or give the address of a map on Wikimedia Commons;
+   the tool fetches it from there once you allow it. A file of your own is read
+   in your browser and sent nowhere. A photograph's own orientation is shown as
+   stored, and the page says so.
+2. **Enter your WHG token** (World map tab). Finding a place by its name needs
+   your permission and your [World Historical Gazetteer token](#the-whg-token).
+   Without them you can still click both maps and name the points yourself.
+3. **Define the Scope**, where and when to look: countries or a drawn area,
+   kinds of place, years. See [Scope](#scope). A narrow Scope gives fewer and
+   better candidates, and a name read from the map is only as useful as the
+   search it is sent to.
+4. **Go back to the map image.**
+5. **Choose how to mark a point**: a single click, or a point linked to a box
+   round its name, which lets the tool read the name for you (below).
+
+### Control points
+
+A *control point* is one spot marked twice: on the image and on the world map.
+Click the image, then name the point in one of three ways:
+
+- **Type the name** and search the World Historical Gazetteer within your
+  Scope. You choose among the candidates; nothing is chosen for you.
+- **Click the world map** where the place is.
+- **Take a place the gazetteer holds near where the fit puts the click**
+  (once there are a few points; optional, asked once). Each click spends one
+  of the day's requests and sends the predicted position, never the image. The
+  page warns that a position taken from this list confirms the fit with itself.
+
+A point that makes the fit worse can be **omitted**: it stays listed and in every
+file, marked as left out, and is used again if put right.
+
+### Reading a name from the image
+
+With a point clicked, **Read the name from the image** reads the lettering for
+you. Mark the name in one of two ways:
+
+- **Draw a box** round it, linked to the point; or
+- **Underline it**: click two places on a line under the name (below any
+  letters that hang; it need not be level), then the top of the tallest
+  letters. The box turns to the slope of the line, so a name set along a slope
+  is read the right way up.
+
+Drag the ends or top of the box, or move them with the arrow keys, until it
+fits, then confirm. A name of two lines has a box for each. Only the box is
+read, in your browser, by a small model (8 MB) that the page fetches from its
+own site once; the image does not leave your computer.
+
+The reading goes into the name field. **It is a guess**: check it and correct
+it. It is never written over words you have typed (it is offered instead), and
+the search for it does not start by itself: press Enter when you are content
+with the spelling.
+
+### The fit
+
+Choose the way the picture is made to match the world: *Helmert* turns, scales
+and moves it (two points or more); *affine* also stretches and shears it
+(three or more); a *thin plate spline* bends it through every point (three or
+more). Each point is listed with how far the fit misses it, in metres, and how
+far the others miss it when it is left out; the point to doubt is named. If a
+spline would fold the map over on itself, the point at fault is left out and
+you are told which, and why. The page compares the fits and recommends a
+straighter one where it does better.
+
+### Saving
+
+**Save the georeference** offers, depending on the fit: the control points (CSV,
+which the tool can read back); a georeference record (JSON); a world file; a
+GDAL sidecar and a `.vrt`; a GeoTIFF (the original JPEG's bytes with a
+georeference, or written again from the pixels, or north-up in Web Mercator,
+which is the way to take a bent map into a GIS); web map tiles as one PMTiles
+file; and a **PLATO dataset**, also as Linked Places Format. In the dataset each
+control point is a statement about a place: where it is, citing the map, with
+its position on the image. The tool never uploads anything to Wikimedia Commons.
+
+### What to bear in mind
+
+- **Reading is a guess.** On Saxton's sheets about nine names in ten were read
+  within two letters of the right spelling. That figure is for lettering the
+  model was tuned on (Saxton's sheets and mixed-case names on Ordnance Survey
+  six-inch maps), measured on boxes that a reader had helped to find, so it
+  flatters. Names in widely spaced capitals are read poorly; two-line, curved
+  and steeply tilted names were not tested; other hands and other maps are
+  untried. Reading helps you type; it does not replace looking.
+- **A TIFF** is read by the tool itself if it is uncompressed or LZW-compressed
+  at 8 bits a colour; otherwise it says what to save it as.
+- **GeoTIFF and tiles** were read back by GDAL and tested in Chromium and
+  Firefox. Safari, QGIS and ArcGIS are untried.
+- **The gazetteer lookups** share your token's 5,000 requests a day.
+
+### Licence and attribution of the reading model
+
+The model is the PP-OCRv5 Latin mobile text recogniser (PaddlePaddle;
+Apache-2.0 code and weights), fine-tuned for the tool on 464 label boxes of
+Saxton's Dorset sheet from the Viae Regiae annotations (CC BY 4.0) and about
+6,100 word boxes cut from Ordnance Survey County Series six-inch sheets, each
+with a transcription that at least two volunteers typed alike in the GB1900
+final raw gazetteer data dump, made available by the GB1900 Project (CC0 1.0).
+The model is not the GB1900 gazetteer and is not endorsed by that project. The
+map images were from the National Library of Scotland's georeferenced
+Ordnance Survey maps (CC BY 4.0), reproduced with the permission of the
+National Library of Scotland, https://maps.nls.uk/. The model file holds no map
+image and no transcription. The page runs it with onnxruntime-web (MIT).
 
 To draw or trace places from a map that is already georeferenced, use
 [Chora](#tracing-from-a-historical-map) instead.
