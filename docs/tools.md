@@ -1182,30 +1182,43 @@ lookup panel (see [the WHG token](#the-whg-token)).
 of a map on the world map. This is called *georeferencing*: saying where on the
 earth each part of the picture belongs. It is experimental.
 
-<!-- The layout is being redesigned (tabs for Map image and World map, a right-hand column, output panels as dialogs). Control names and screenshots below are to be checked against the live page when it lands. -->
+![The tool as it opens: the five starting steps, the Map image and World map tabs, and the column of tools on the right](_static/georeference-a-map-start.jpg)
+
+The page opens with a strip of five starting steps, which tick themselves off.
+Two tabs, **Map image** and **World map** (or **Side by side**, where there is
+room), are on the left. On the right is a column that stays in view: **Controls**,
+the panel for naming the place you clicked, and the folded list of control
+points. The buttons that save files, **Save the georeference…**, **Make the
+tiles…** and **Make the GeoTIFF…**, open dialogs.
 
 ### Starting
 
-1. **Load a map.** Choose a PNG, JPEG, WebP or TIFF on your computer (up to
-   about 100 megapixels), or give the address of a map on Wikimedia Commons;
-   the tool fetches it from there once you allow it. A file of your own is read
-   in your browser and sent nowhere. A photograph's own orientation is shown as
-   stored, and the page says so.
-2. **Enter your WHG token** (World map tab). Finding a place by its name needs
-   your permission and your [World Historical Gazetteer token](#the-whg-token).
-   Without them you can still click both maps and name the points yourself.
-3. **Define the Scope**, where and when to look: countries or a drawn area,
-   kinds of place, years. See [Scope](#scope). A narrow Scope gives fewer and
-   better candidates, and a name read from the map is only as useful as the
-   search it is sent to.
-4. **Go back to the map image.**
-5. **Choose how to mark a point**: a single click, or a point linked to a box
-   round its name, which lets the tool read the name for you (below).
+1. **Load a map.** On the **Map image** tab, drop or choose a PNG, JPEG, WebP
+   or TIFF on your computer (up to about 100 megapixels), or give the file name
+   or address of a map on Wikimedia Commons and press **Look it up**; the image
+   is fetched only if you then choose to use it, and only once you have allowed
+   Wikimedia Commons in *Permissions*. A file of your own is read in your
+   browser and sent nowhere.
+2. **World map: give your WHG token.** On the **World map** tab, give your
+   [World Historical Gazetteer token](#the-whg-token) (kept for this tab unless
+   you ask to remember it), after allowing the World Historical Gazetteer in
+   *Permissions*. Until you do, the gazetteer's tools wait, and **Linked box**
+   cannot be chosen; **Go to the World map** takes you there.
+3. **Define the scope**, on the same tab: the countries, a place that contains
+   your map, or an area you draw. A name is looked up only within a
+   [Scope](#scope), set once for the whole map. (**Set the Scope** in the
+   column also leads there.)
+4. **Back to the map image.** Places are clicked on the map image first.
+5. **Choose Point or Linked box** under **Controls**, beside *Draw*. *Point*: click a place, then the
+   same place on the world map, or name it. *Linked box*: click a place, then
+   underline its name on the map and fix the height; the name can then be read from the box.
+
+The steps can be hidden (**Hide the steps**) and shown again.
 
 ### Control points
 
 A *control point* is one spot marked twice: on the image and on the world map.
-Click the image, then name the point in one of three ways:
+Click the image; the panel **Name the place you clicked** opens. Name the point in one of three ways:
 
 - **Type the name** and search the World Historical Gazetteer within your
   Scope. You choose among the candidates; nothing is chosen for you.
@@ -1215,24 +1228,36 @@ Click the image, then name the point in one of three ways:
   of the day's requests and sends the predicted position, never the image. The
   page warns that a position taken from this list confirms the fit with itself.
 
-A point that makes the fit worse can be **omitted**: it stays listed and in every
-file, marked as left out, and is used again if put right.
+The points are listed under **Control points**, folded until you open it. A
+point that makes a thin plate spline fold the map is **left out of the fit**:
+it stays listed and in every file, marked "left out of the fit", and is used
+again if put right.
 
 ### Reading a name from the image
 
-With a point clicked, **Read the name from the image** reads the lettering for
-you. Mark the name in one of two ways:
+In **Linked box** mode (which needs your WHG token), a click on the image marks
+the place and three more draw a box round its name, linked to the place by a
+line. A hint beside the pointer says each step:
 
-- **Draw a box** round it, linked to the point; or
-- **Underline it**: click two places on a line under the name (below any
-  letters that hang; it need not be level), then the top of the tallest
-  letters. The box turns to the slope of the line, so a name set along a slope
-  is read the right way up.
+1. Click the place.
+2. Click the start of a line under the name (below any letters that hang; it
+   need not be level).
+3. Click the end of the underline.
+4. Click at the top of the tallest letters, which fixes the height.
+
+The box turns to the slope of the line, so a name set along a slope is read
+the right way up. Backspace undoes the last click; Esc stops drawing and keeps
+the place you clicked. Once the box is marked, **Read this box** (or **Read these
+lines**, for a name of two lines) reads it. In the name panel under **Read the
+name** you can instead choose **Upright box**, to draw a plain box round the
+name, or **Underline it**, to mark it by underlining.
 
 Drag the ends or top of the box, or move them with the arrow keys, until it
-fits, then confirm. A name of two lines has a box for each. Only the box is
+fits. A name of two lines has a box for each. Only the box is
 read, in your browser, by a small model (8 MB) that the page fetches from its
-own site once; the image does not leave your computer.
+own site once, with the program that runs it (the page says about 23 MB in
+all, and your browser keeps it for next time); the image does not leave your
+computer.
 
 The reading goes into the name field. **It is a guess**: check it and correct
 it. It is never written over words you have typed (it is offered instead), and
@@ -1241,7 +1266,9 @@ with the spelling.
 
 ### The fit
 
-Choose the way the picture is made to match the world: *Helmert* turns, scales
+Under **Controls**, *How the image is fitted* chooses the way the picture is
+made to match the world, and a slider sets how solid the image is on the world
+map. *Helmert* turns, scales
 and moves it (two points or more); *affine* also stretches and shears it
 (three or more); a *thin plate spline* bends it through every point (three or
 more). Each point is listed with how far the fit misses it, in metres, and how
@@ -1252,7 +1279,7 @@ straighter one where it does better.
 
 ### Saving
 
-**Save the georeference** offers, depending on the fit: the control points (CSV,
+**Save the georeference…** (under the control points) opens a dialog that offers, depending on the fit: the control points (CSV,
 which the tool can read back); a georeference record (JSON); a world file; a
 GDAL sidecar and a `.vrt`; a GeoTIFF (the original JPEG's bytes with a
 georeference, or written again from the pixels, or north-up in Web Mercator,
