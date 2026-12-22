@@ -28,9 +28,9 @@ add to.
   row, its `id` as one more column, and its geometry is carried if it is well
   formed.
 - **A list of names, pasted** into *Or paste a list of names*, under the drop
-  zone on the page: one name a line. It is read as a table of places with one
-  column, `name`. On the command line, save the list as a CSV file headed
-  `name`.
+  zone on the page: one name a line. It is read as a table of places with two
+  columns, `id` (made from each name) and `name`. On the command line, save the
+  list as a CSV file with those two headings.
 
 A JSON file of your own that is not GeoJSON (an index kept in its own shape of
 JSON, say) is not read: it is refused, with the reason. Write its rows out as a
@@ -62,8 +62,8 @@ them, or a single one that begins as that sheet does (a `places` sheet whose
 first column is `place_id`). Any other `.xlsx` or `.ods` workbook is a table of
 places, and its columns are matched as a CSV file's are.
 
-**One sheet is read.** It is the first sheet that is not hidden, unless you
-choose another. **On the page**, choose it in *Sheet to read*, above the table
+**One sheet is read.** It is the first that looks like a table of places, never
+a hidden one unless all are hidden, unless you choose another. **On the page**, choose it in *Sheet to read*, above the table
 of columns: its columns are then read and guessed afresh. **On the command
 line**, give `--sheet NAME` to `check`, `convert` or `preview`; a name the
 workbook does not have is refused, and the message names the sheets it has.

@@ -8,11 +8,19 @@ It runs in your browser: your files are never uploaded, unless you save a
 workflow's project to the World Historical Gazetteer yourself (see
 [what leaves your computer](#what-leaves-your-computer)). A dataset of a million
 places has been checked and converted there, within the storage the browser
-allows the page (see [large datasets](#large-datasets)). It is built and
-tested in Chrome and other Chromium browsers; Firefox is expected to work and
-has had less testing, and Safari has not yet been checked. It also runs
+allows the page (see [large datasets](#large-datasets)). It also runs
 [from the command line](https://github.com/pelagios/plato-tools#from-the-command-line),
 for many files at a time, with the same checks and the same reports.
+
+**Which browser.** Use a current Chrome or Edge, in an ordinary window. The
+automatic tests run in Chromium, the browser both are built on. Only a few of
+them run in Firefox: that the page opens and checks a file; that it says so
+when a private window, or missing 3D graphics (WebGL), stops something; that
+matches in [Map your data](#methodos-map-your-data) can be decided on without
+WebGL; and that [Georeference a map](#georeference-a-map) makes its map tiles
+and GeoTIFFs. No whole workflow, and no conversion, is tested in Firefox. The
+tools do not run in a private window of Firefox, which gives a page no storage
+for its working files. Safari has not been checked.
 
 To use it, open the page and drop a file on it (or choose one), then press
 **Check**, choose a format and press **Convert**, press **Compare with the
@@ -81,6 +89,8 @@ tool uses one yet. The names read from a map image are read in your browser.
 | [PLATO JSON](json.md), place-centric or attestation-centric, and JSON Lines | yes | yes (place-centric) |
 | [Linked data](linked-data.md): N-Triples, N-Quads or Turtle | yes | N-Triples |
 | Linked Places Format, version 1 | yes | yes |
+| Linked Places Format, version 2, as the World Historical Gazetteer reads it | no, but the command line can say what WHG would accept of it (`check --whg`) | yes, with how many of the places WHG would accept |
+| A flat table: a CSV file with one row for each place, its match and its location | no: it is a summary, and is not read back as the dataset | yes |
 | [Annotations from Recogito](annotations.md) | yes | no |
 | [Place names in a TEI edition](tei.md), TEI P5 or P4 | yes | no |
 | [Your own table of places](tables-of-places.md): any CSV, GeoJSON, or a sheet of a workbook (`.xlsx`, `.ods`) that is not the spreadsheet tables | yes, with the columns matched to PLATO's fields | no |
@@ -689,7 +699,9 @@ settled region clears the decisions and candidates below it, after asking, and
 **Undo** puts them back. Once a place's regions are settled, the places are
 looked up within them and reviewed one at a time, as in
 [reviewing matches](#match-review). A place still waiting can be looked up
-without its regions.
+without its regions. In [Map your data](#map-your-data-extras) the same review
+is simpler: one button at a time, in plainer words, with the places looked up
+in a step of their own.
 
 **WHG's guards.** WHG's own page accepts a candidate only when it tops its
 answer, its title is an exact match or its score is 90 or more, it is not held
@@ -703,14 +715,19 @@ candidate too far from the place, in another country, or of another kind of
 place than yours (a lake for a town, say), is left out and counted, for you
 to decide: a clashing kind is never accepted in bulk. So is a place for which two places of its name
 were found where it was looked for, even when WHG's guard lets one of them
-through: the place says so ("2 places of this name in …: left for you").
+through: the place says so ("2 places of this name in …: left for you"). And
+so is a place for which another candidate is called by one of the *other*
+names your data gives it: for a Newcastle that your table also calls
+Newcastle-under-Lyme, Newcastle upon Tyne is not accepted in bulk while
+Newcastle-under-Lyme is among the candidates.
 Within a region, every place of that name in it counts, however far off;
 otherwise only those within the greatest distance. Records of the name
 within 2 km of each other are taken for one place, as WHG often holds one
-village several times over, from different gazetteers. Only titles are
-compared, not other names. Each acceptance is recorded as your decision,
+village several times over, from different gazetteers. Only the candidates'
+titles are compared, not their other names. Each acceptance is recorded as your decision,
 naming the guard; **Undo** takes them back. Nothing is ever accepted
-automatically.
+automatically. ([Map your data](#methodos-map-your-data) calls these the
+*clear matches*, lists each one accepted, and lets you undo them one by one.)
 
 **What is written.** Two separate claims, as in
 [regions matched to a gazetteer](json.md#regions-matched-to-a-gazetteer). Your
@@ -1797,15 +1814,14 @@ You have a list of places, and you want each one on a map with a link to a
 record of it that others can use. Each name is looked up in the World
 Historical Gazetteer (WHG), a free index of historical places. You choose
 which suggestion, if any, is your place, and you get your table back with a
-link and a map location for each match. You can go on to publish the result,
-but nothing here requires it.
+link for each match, and a map location where WHG has one. You can go on to
+publish the result, but nothing here requires it.
 
 **To begin**, press **Start with a spreadsheet** at the top of the page and
 choose your file (`.xlsx` or CSV), or press **Paste a list of names** and
-paste one name to a line. If you have already chosen a table in *Choose your
-data*, the page offers the same thing beside it: **Find them and put them on
-a map**. The first time, a card then asks to
-[allow the World Historical Gazetteer](#allowing-whg).
+paste one name to a line. If you have already chosen a table with a column of
+names in *Choose your data*, the page offers the same thing beside it: **Find
+them and put them on a map**.
 
 **What you need first.** An account of your own with WHG, enrolled in WHG's
 beta, and its token. It is free. To get the token, sign in at
@@ -1817,7 +1833,8 @@ account.
 **What leaves your computer.** Your file stays on it. At step 4, before
 anything goes, the page says in one sentence what WHG will be sent: the names
 of your places, and anything else you have asked to be used, such as their
-countries. Nothing goes until you press the button. Your work is kept in this
+countries. If you use the regions in your table, their names are looked up
+first. Nothing goes until you press the button. Your work is kept in this
 browser, so you can close the page and come back to it, but not from another
 browser or computer unless you save the project (**Save, open or share the
 project**, in the list of steps).
@@ -1829,31 +1846,54 @@ step is folded under **More options (for experts)**. None of that is needed.
 
 (allowing-whg)=
 **Allowing WHG.** WHG is another web site, so your browser must allow the
-page to reach it, and that can only be done as the page loads. The card asks
-at the start, before there is work to interrupt. **Allow, and reload** loads
-the page once more with your work kept, and sends nothing. **Ask me later**
-leaves the question to step 4. If you have set WHG to *Never* in
-**Permissions**, you are not asked.
+page to reach it, and that can only be done as the page loads. You are asked
+at the step that first needs WHG, step 4, and not before. **Allow, and
+reload** loads the page once more with your work kept, and sends nothing. If
+you have set WHG to *Never* in **Permissions**, the step says so, and its
+button is **Open Permissions**. (The other workflows that look places up ask
+as they begin, with a card you can put off: **Ask me later**.)
 
 The steps are below, numbered as they are when no extra is asked for. The
 steps with nothing for you to decide run by themselves and tick themselves
-off. One that finds something wrong stops and says what.
+off. One that finds something wrong stops and says what. Where the list of
+steps is too long for the window, the groups already finished are folded to a
+line each.
 
 1. **Check your columns.** The page has guessed what each column of your
    table holds. Change any that is wrong (see
    [your own table of places](tables-of-places.md)), then press **The columns
-   are right**. A table with no column of ids needs its rows numbered: press
-   **Number the rows and continue**. If a column says which county or parish
-   each place is in, the page offers to look for each place inside its own
-   region, which helps with common names (see
-   [below](#map-your-data-extras)).
+   are right**. The page also asks about these, and leaves each as it
+   is until you answer:
+
+   - *A last row that looks like a total.* **Leave it out**, or **Keep it**.
+     If you do not answer, it is read as a place.
+   - *No column of ids.* Each place needs a number of its own. If a column
+     headed *No.* or the like has a different whole number on every row, the
+     page asks whether it is your own reference number: **Use it**, or
+     **Number the rows instead**. With no such column, press **Number the rows
+     and continue**. The numbers made up follow the order of your rows.
+   - *A column that looks like other names for the same places*, such as
+     *Modern name*. **Read as other names** uses it.
+   - *A column that says which region each place is in*, such as a county or
+     parish. **Yes, use the regions** looks for each place inside its own
+     region, which helps with common names, and adds a step (see
+     [below](#map-your-data-extras)). **No, look everywhere** does not, and is
+     what happens if you do not choose.
+
+   A pasted list has no columns to check, so this step is **Check your
+   names**, and shows them. If some begin with a number or a mark (*3.
+   Whitby*), the page asks whether that is only the numbering of your list. If
+   some have a comma (*Newport, Salop*), it asks whether what follows is the
+   region. It shows every name each question is about, and either answer can
+   be put back while you are at this step. Then press **Go on**.
 2. **Check the table.** By itself. If a location in your table cannot be
    read, the row is named, and you can correct the file or go on without it.
 3. **Prepare your places.** By itself: the table is read into a PLATO
    dataset, which the later steps work on. The places have working ids for
    now. Web addresses of their own matter only if you publish.
-4. **Find your places in WHG.** Give your token, read what will be sent, and
-   press **Look up** *n* **places in WHG**. If you know roughly where or when
+4. **Find your places in WHG.** [Allow WHG](#allowing-whg) if you have not
+   yet, give your token, read what will be sent, and press **Look up** *n*
+   **places in WHG**. If WHG refuses the token, the page says so beside it. If you know roughly where or when
    your places were, **Narrow the search** first, by country, area, kind of
    place or date (the other tools call this the [Scope](#scope)). Take care:
    anything outside is left out, even the right answer. How many searches
@@ -1861,13 +1901,24 @@ off. One that finds something wrong stops and says what.
    forms of the names, their language and the searches exactly as sent are
    under **More ways to look up (for experts)**.
 5. **Decide which matches are right.** For each place, choose **Same place**
-   for the suggestion that is yours, or **None of these**. The clear matches
-   can be accepted together: read them all the same. **Show the suggestions
-   on a map** tells apart places that share a name. A place you do not decide
-   on is left without a match. When you have finished, press **Save my** *n*
-   **matches and go on** (see [reviewing matches](#match-review)).
+   for the suggestion that is yours, or **None of these**. A small map shows
+   the suggestions by number, which tells apart places that share a name. A
+   place you do not decide on is left without a match. When you have finished,
+   press **Save my** *n* **matches and go on** (see
+   [reviewing matches](#match-review)).
+
+   The *clear matches* can be accepted together, with **Accept the** *n*
+   **clear matches**. A clear match is WHG's top answer, with the same name or
+   a score of 90 or more. It is not clear if WHG has a second place of that
+   name where it looked, or if another suggestion is called by one of the
+   other names your table gives the place. Read them all the same: those
+   accepted are listed, each with its own **Undo**. They are saved as *much
+   the same place* (a close match) until you confirm them one by one with
+   **Same place**, which is saved as *the same place* (an exact match). Both
+   can be changed at the end of the review, under **How matches are recorded,
+   the order of the places, and the keys**.
 6. **Save your decisions.** By itself: each match is written into your
-   places, with who made it, when, and which suggestion it answers.
+   places, with who made it and when.
 7. **Use the locations of the matches.** The page says how many of your
    matched places can take a location from WHG, and names each that cannot,
    with why. **Add the** *n* **locations** adds them. **Go on without them**
@@ -1888,9 +1939,16 @@ off. One that finds something wrong stops and says what.
     put it on the map by hand, and then save there. When you are satisfied,
     press **Looks right: go on to download**.
 11. **Choose a format and download.** The format chosen first is the one you
-    probably want, *A spreadsheet: one row per place*: your own columns as
-    they were, then the match and the location. It is a summary, and cannot
-    be read back in. Press **Download**.
+    probably want, *A spreadsheet: one row per place*. It has your own rows
+    and columns first, then these: **matched to** (the name of the record),
+    **match link**, **gazetteer**, **latitude**, **longitude** and **matched
+    by**. After them come other columns, only where there is something to put
+    in them, such as **kind of match** and **where the location came from**. If
+    your table already has a column of one of these names, the added one ends
+    *(from PLATO tools)*. A
+    cell that a spreadsheet program would run as a formula has an apostrophe
+    put before it, and the page says how many. The file is a summary, and
+    cannot be read back in as the full dataset. Press **Download**.
 
 The page then says how many of your places were matched, and names those that
 were not, with a way back to them. It also offers:
@@ -1903,23 +1961,38 @@ were not, with a way back to them. It also offers:
 - **Make a map image**, **Another format**, and **Start another list**.
 
 (map-your-data-extras)=
-**Extras.** To plan any of these from the start, press **Answer two
-questions** instead, say that you have *a list of place names* and want
+**Extras.** The page offers the first of these itself, at step 1, when your
+table has a column of regions. To plan any of them from the start, press
+**Answer two questions** instead, say that you have *a list of place names* and want
 *places on a map*, and answer yes under **A few details**. Each answer is no
 until you change it. A yes adds the steps described here, and the steps after
 them are then numbered higher.
 
 - *The table says which region each place is in.* After step 3 comes **Find
-  the regions your places are in, the widest first**: the regions are looked
-  up level by level, each within the match of the level above, and the step
-  is done when every one is settled (see
-  [reviewing regions, level by level](#region-review)). The places are then
-  looked up inside their regions. Step 6 becomes **Save your decisions, with
-  the region each place is in**, and is yours: export the suggestions first
-  (**Export the suggestions as a candidate set**), so that each match records
-  the suggestion it answers (`promotedFrom`), then press **Save your
-  decisions**. The places stay `ContainedIn` their regions, and each region
-  gets its own match, as described under [what is written](#region-review).
+  the regions your places are in, the widest first**, with one button at a
+  time:
+
+  1. Press **Look up** *n* **regions in WHG**. With more than one level
+     (counties, then parishes), the button names the level, and the widest
+     comes first.
+  2. For each region, press **This one** on the right suggestion, or **None of
+     these**. A second choice replaces the first, unless you press **Use
+     both**. The page says how many are still to decide, and names them. With
+     **None of these**, the places in that region are looked for in the region
+     above it, or everywhere if there is none.
+  3. When every region of a level is decided, the button goes on to the next
+     level, and at the end is **Go on to your places**. The places are then
+     looked up inside their regions, in the step that follows.
+
+  Your decisions on regions are kept if the page is loaded again. They are
+  saved with your matches, by the same button: the step **Save your decisions,
+  with the region each place is in** runs by itself. Regions are not counted,
+  mapped or downloaded as places of yours. In the spreadsheet, what each row's
+  region was matched to is in two columns of that row, **region matched to**
+  and **region link**; with several levels, there are two for each, named after
+  your own headings (**County matched to**, **County link**). In the full dataset
+  each place stays `ContainedIn` its region, and each region has its own match
+  (see [what is written](#region-review)).
 - *Places to put on the map by hand.* After step 7 comes **Draw or trace the
   places still without a location**. **Open the map** opens [the map](#chora)
   on your places. Draw or trace them there, or take a location from a
@@ -2310,8 +2383,7 @@ finished step, and you can **Start the remaining steps under the new
 recipe**, or leave it.
 
 The recipes of Map your data, Match two datasets and Trace a historical map
-changed when the Wikidata step was added to them (they are now versions 3, 2
-and 2). A workflow saved under the earlier recipe answers that step's
+changed when the Wikidata step was added to them. A workflow saved under the earlier recipe answers that step's
 question as no, and takes up its remaining steps under the new recipe, the
 steps done kept; one already past **Record the decisions** restarts from
 that step, since the Wikidata step comes before it.

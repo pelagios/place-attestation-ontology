@@ -83,13 +83,15 @@ gives you three things.
   its coordinates where yours have none. With WHG's agreement, *Map your
   Data* is moving out of WHG and into [PLATO tools](https://plato.pelagios.org/tools/),
   and the PLATO tools version is the one now being tested. There it is the
-  first guided workflow in {ref}`Methodos <methodos>`: the regions your places lie in are matched
-  level by level, then the places themselves, and each place is located from
-  its match or drawn, including over a georeferenced historical map, before
-  the result is checked and written out in PLATO. PLATO tools are
+  first guided workflow in {ref}`Methodos <methodos>`: your places are matched
+  (first the regions they lie in, if your table gives them and you choose to
+  use them), and each takes its location from its match or is drawn, including
+  over a georeferenced historical map. The result is checked, and you get your
+  table back, or the full dataset in PLATO. PLATO tools are
   experimental and under development; one workflow, *Map your data*, is in
-  beta testing. It runs entirely in your browser without uploading
-  anything to WHG, and can be used whether or not you contribute to WHG.
+  beta testing. It runs in your browser and never uploads your file. The names
+  of your places are sent to WHG to be looked up, when you say so. You can use
+  it whether or not you contribute to WHG.
   :::
 
 **Nothing is flattened.**

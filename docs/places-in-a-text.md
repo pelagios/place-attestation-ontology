@@ -108,7 +108,7 @@ step's file to the next, and keeps your place if you leave and come back. Press
 **Start with a spreadsheet** at the top of the page, and choose your CSV file.
 You need an account of your own with the World Historical Gazetteer (WHG) and a
 WHG token for step 4 (see {ref}`the WHG token <the-whg-token>`). The page asks
-at the start whether it may reach WHG, and nothing is sent until step 4. (The
+at that step whether it may reach WHG, and nothing is sent before it. (The
 pictures on this page were taken before the workflow's wording was revised, so
 some buttons in them have other names.)
 
@@ -168,21 +168,23 @@ Some things to look for:
   and the ancient region both did).
 - A place with several good candidates, such as Alexandria, is left to you. The
   page says how many places these are and never accepts them in bulk.
-- A Pleiades record may have no position (the review says *unlocated*). The
-  review's cards give a candidate's position as text; the map of candidates is
-  in the map step, below.
+- A Pleiades record may have no position (the review says that WHG has no
+  location for it, so it is not on the map). The others are shown by number on
+  a small map above the list.
 - **An index made by matching forms can hold words that are not the place.** A
   form that is also an ordinary word, or an adjective, or another place, is
   looked up as the place it was indexed under. Reading the candidates is a good
   time to check your index too.
-- **The button that accepts the places that pass WHG's guards is a convenience,
-  not a judgement.** A match passes when its title is exactly the name searched
-  for and it is the top of its answer. That does not make it the right record, so
-  read the ones you accept, as you would any others.
+- **The button that accepts the clear matches together is a convenience, not a
+  judgement.** A match is clear when it is WHG's top answer, with the name
+  searched for or a score of 90 or more, and nothing else fits as well (see
+  {ref}`Map your data <methodos-map-your-data>`, step 5). That does not make it
+  the right record. Those accepted are listed, each with its own **Undo**: read
+  them, as you would any others.
 
 Choose **Same place** for the record you accept, and the matches you accept for a
 place are written together as one statement, with you as its author. The page
-asks for your name, as the reviewer, before the first.
+asks for your name at the first decision.
 
 **Steps 6 and 7: save the decisions, and take the locations.** Press **Save my** *n*
 **matches and go on**, and your decisions are added to the places. *Use the
@@ -212,7 +214,7 @@ a representative point in Pleiades, and WHG gives that one point: the River Nile
 here is a point near Lake Kivu. Look at the places that sit where you would not
 expect them and go back a step if you want to change a decision.
 
-**To choose between candidates on a map**, open a place's card in the map (find
+**To look a place up again from the map**, open a place's card in the map (find
 it by name in the list of places) and press **Find in a gazetteer…**. The panel says what it will send (the name and its
 language, and where it looks) before it sends anything. It then draws each
 candidate as a numbered marker on the map, listed in order of distance from the
