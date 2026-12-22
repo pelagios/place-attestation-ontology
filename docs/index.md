@@ -184,8 +184,8 @@ permanent addresses for your places.
 **I want to check a file, or convert it to another format.**
 : Use [PLATO tools](https://plato.pelagios.org/tools/): drop the file on the page, and see
   [checking, converting and comparing](tools.md) for what it tells you. It runs in your
-  browser, so nothing is uploaded, and it works at any size. To check many
-  files at once, it also runs [from the command line](https://github.com/pelagios/plato-tools#from-the-command-line).
+  browser, so nothing is uploaded ([what leaves your computer](tools.md#what-leaves-your-computer)).
+  To check [very large files](tools.md#large-datasets), or many at once, it also runs [from the command line](https://github.com/pelagios/plato-tools#from-the-command-line).
 
 **My dataset is ready, and I want to publish it.**
 : See [publishing your dataset](tools.md#publishing-your-dataset): a report

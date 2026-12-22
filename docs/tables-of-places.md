@@ -194,7 +194,8 @@ Save that line to a file, correct it, and give it back with
 it as `name`, `alternativeNames`, `latitude`, `longitude`, `wkt`, `geometry`,
 `gridref`, `id`, `address`, `type`, `language`, `source`, `date`, `start`,
 `end`, `within` and `split`, or `note` and `skip`; and, for a table of
-figures (a census, a return), `period`, `dimension`, `value` and `figure`,
+figures (a census, a return), `period`, `dimension`, `value`, `attribute` (a
+fact about the figure itself, such as a flag for "estimated") and `figure`,
 with the table's own description beside the columns, which only the command
 line reads so far (see
 [Tables of figures](https://github.com/pelagios/plato-tools#tables-of-figures-a-census-a-return)

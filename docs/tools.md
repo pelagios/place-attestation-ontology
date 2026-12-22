@@ -6,7 +6,7 @@ whether a new version of a published dataset has kept what the earlier one
 said, and it prepares a dataset for [publishing](#publishing-your-dataset).
 It runs in your browser: your files are never uploaded, unless you save a
 workflow's project to the World Historical Gazetteer yourself (see
-[keeping the project in WHG](#methodos-project-in-whg)). A dataset of a million
+[what leaves your computer](#what-leaves-your-computer)). A dataset of a million
 places has been checked and converted there, within the storage the browser
 allows the page (see [large datasets](#large-datasets)). It is built and
 tested in Chrome and other Chromium browsers; Firefox is expected to work and
@@ -25,6 +25,54 @@ Not sure where to start? [Methodos](#methodos) leads you through a whole
 workflow, step by step: the commonest starts from the top of the page, the others
 from two questions.
 
+(what-leaves-your-computer)=
+## What leaves your computer
+
+Your files stay on your computer. Checking, converting, comparing, matching
+two files, drawing on the map and preparing to publish send nothing anywhere.
+No other site is asked for anything until you allow it in the **Permissions**
+panel, at the top of the page, where you can also withdraw it. This is
+everything that can go, once you have:
+
+| What goes | To whom | When |
+|---|---|---|
+| The names of your places, with their language if it is known; your WHG token. Only if you choose to use them: their other names, their countries, the regions they lie in, their coordinates (to search nearby), and the limits you set in a [Scope](#scope) | The World Historical Gazetteer (WHG) | When you start a [lookup](#match-review), look for a place from the [map](#chora), or place a point by its name in [Georeference a map](#georeference-a-map). Before a lookup of your dataset, the page says what will be sent |
+| What you search for in a [Scope](#scope), and which record or kind of place is wanted; your WHG token where WHG asks for one | WHG | When you set a Scope, and when a record's location, outline or kind of place is fetched |
+| The position where the fit puts your click, and your WHG token; never the image | WHG | In [Georeference a map](#georeference-a-map), if you agree to be shown the places near each click |
+| The names of your places and, only if you choose to use them, their other names, countries and coordinates; never your WHG token | Another gazetteer, if you give its address | When you start a lookup in it |
+| The names of your places and their coordinates; and your Wikidata user name, if you give it to have your new items read back | Wikidata | When you [search it for places no gazetteer knows](#wikidata-items) |
+| The whole project: your answers, your decisions, the reviewer's name, and the files in it (your own file unless you untick it); your WHG token | WHG's Workbench | Only when you press [**Save to WHG**](#methodos-project-in-whg). Anyone you give its share link to can read it. Opening, sharing or deleting a project there sends your token; opening a share link sends only the link |
+| Which part of the world you are looking at; and the key, if the address you pasted has one | The provider of a background map you choose, such as OpenStreetMap | While that map is shown. The one you see first comes from this site |
+| Which historical map you open, and which parts of it you look at or trace | The sites that hold the map, its description and its georeference | While that map is shown |
+| Which historical map you want a georeference for | Allmaps | When you look for one |
+| The name of the file you ask for, and that these tools ask | Wikimedia Commons | When you look up a map there, or fetch it |
+
+Any site you allow also sees your address on the internet, as every website
+does, and that the request comes from PLATO tools' site.
+
+**Links you follow yourself.** Some links carry something with them, and say
+so: the Allmaps Editor's (the map's address), and *Upload to Wikimedia Commons*
+(the file's name and its description, which names its author; you choose the
+file there). **Tell us what you wanted to do** opens a new issue on GitHub
+with your two answers in its title, for you to send or not.
+
+A link in your data, to a source say, is followed only when you click it.
+
+**What stays, but can be read.** Your working data, your choices, and a WHG
+token you ask to be remembered are kept in this browser. Any other page of
+plato.pelagios.org, such as this guide, could read them, on this computer
+only. See [what is kept, and clearing it](#what-is-kept-in-the-browser-and-clearing-it).
+
+**On the command line** nothing is sent either, except by `lookup` and
+`wikidata` (the same as above; `lookup` with `--dry-run` shows it and sends
+nothing; another gazetteer is given its own token, if you name one), and by
+`project info` when it is given a share link. `npx` itself
+fetches the tools from GitHub, and what they need from npm.
+
+Nothing in PLATO tools sends your data to an artificial intelligence service.
+The **Permissions** panel has a place for the keys of such services, but no
+tool uses one yet. The names read from a map image are read in your browser.
+
 ## What it reads and writes
 
 | Format | Read | Write |
@@ -42,12 +90,15 @@ A gzipped file (ending `.gz`) is read as it is.
 (large-datasets)=
 ## Large datasets
 
-These figures come from PLATO tools' own test runs. In the browser
-(Chromium), a million places in the spreadsheet tables, a CSV of 296 MB, were
-checked, converted and saved in about 17½ minutes, using about 1.3 GB of
-memory and, at the peak, 3.6 GB of the browser's storage. All of DEEP, 24.8
-million triples in 2.6 GB, was read in about 10 minutes, with 756 MB of memory
-and 5.2 GB of storage.
+These figures were measured on one computer, on the dates given, and have not
+been measured again since: take them as a guide to scale, not a promise. In the
+browser (Chromium, 1 October 2026), a million places in the spreadsheet tables,
+296 MB of CSV, were checked, converted and saved in about 17½ minutes, using
+about 1.3 GB of memory. The conversion needed 2.8 GB of the browser's storage at
+its peak. Before the tools were written, a prototype of the page (27 September
+2026) read all of DEEP, 24.8 million triples in 2.6 GB, in about 10 minutes, with
+756 MB of memory and 5.2 GB of storage. The tools check more than it did, so
+expect them to take longer.
 
 In the browser, the limit is the storage the browser allows the site. Before
 it starts, the page estimates what a file will need and warns if that looks
@@ -59,7 +110,8 @@ Safari, allow has not been measured.
 If the page warns, use the
 [command line](https://github.com/pelagios/plato-tools#from-the-command-line).
 It has no storage allowance and is not held to a browser tab's memory: the same million
-places converted in 6 minutes 38 seconds with 367 MB of memory. It still needs
+places converted in 6 minutes 38 seconds with 367 MB of memory (1 October
+2026). It still needs
 disk, about one and a half to two times the uncompressed input, so give
 `--work-dir` a folder on a disk with room if the temporary folder is small. It
 needs memory wherever the whole of something must be held: a workbook (`.xlsx`
@@ -92,7 +144,7 @@ it** and **Forget it**. Taking up a [workflow](#methodos) again, or a reload
 for a permission while [Chora](#chora) has it open, chooses it again by
 itself. The
 **Permissions** panel lists it too, with **Forget it**. Like everything else
-kept in this browser, it can be read by other pelagios.org pages on this
+kept in this browser, it can be read by other pages of plato.pelagios.org on this
 computer (see [who sees what](#which-map-and-who-sees-what)).
 
 ## Checking
@@ -1156,9 +1208,9 @@ key in it), your name as the one drawing, the historical maps you add, your sett
 tracing each map, a dataset traced from a map and not yet saved, your working
 data, a WHG token you ask to be remembered, and the file you last
 chose in step 1 (see [the kept file](#the-kept-file)) are kept in
-this browser. PLATO tools is on pelagios.org, which other Pelagios sites
-share, so, as the panel says, any Pelagios site can read them, on this
-computer only.
+this browser. PLATO tools is on plato.pelagios.org, which it shares with this
+guide and PLATO's other pages, so, as the panel says, any of those pages can
+read them, on this computer only.
 
 ### Adopting a location from a match
 
@@ -1440,7 +1492,7 @@ locally, and put it anywhere public only when you are ready for it to be
 seen.
 
 Nothing else leaves your computer unless you allow it in the **Permissions**
-panel, and your dataset itself goes only where you send it, in a
+panel (the [table at the top of this page](#what-leaves-your-computer) lists it all), and your dataset itself goes only where you send it, in a
 workflow's project saved to WHG. What can go, once allowed:
 
 - **Looking places up in the World Historical Gazetteer** (Krisis's lookup,
@@ -2385,7 +2437,7 @@ checks a file. It reminds you that the link is now in the shell's history.
   [the kept file](#the-kept-file) too.
 
 None of it leaves your computer, but like everything PLATO tools keeps in
-this browser it can be read by other pelagios.org pages on this computer (see
+this browser it can be read by other pages of plato.pelagios.org on this computer (see
 [who sees what](#which-map-and-who-sees-what)). To keep nothing between
 visits, turn off **Keep my working data between visits** under *Your working
 data* in the **Permissions** panel: the workflow and its files then last only

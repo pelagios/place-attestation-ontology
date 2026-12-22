@@ -80,6 +80,17 @@ PLATO's ten sheets are for evidence about places. A statistical table keeps
 its own shape: describe it with its own [CSV on the Web](https://www.w3.org/TR/tabular-data-primer/)
 metadata, and link its rows to the places in your PLATO sheets by `place_id`.
 
+## Reading a table of figures
+
+A census table or return saved as CSV, or as a sheet of a workbook, can be
+read into figures of this kind, given a description of what each column
+holds: the place, the period, the dimensions, the values, and any flags
+(`attribute`). So far only the command line does it: see
+[Tables of figures](https://github.com/pelagios/plato-tools#tables-of-figures-a-census-a-return)
+in the PLATO tools README. The
+[example files](https://plato.pelagios.org/tools/try/plato-tools-try-files.zip)
+have a small table and its description to try it with, in `9-workflows`.
+
 ## Checking, and standard Data Cube
 
 [PLATO tools](https://plato.pelagios.org/tools/) checks a document with
@@ -96,8 +107,10 @@ The first adds what Data Cube expects: each figure's measure as a direct
 statement, and its place and date as `refArea` and `refPeriod`, declared in
 each table's structure. A figure whose date is not one year or one day gets
 no `refPeriod`; it is reported, not guessed. The second runs Data Cube's
-integrity checks on the result, at any size, and says which passed, which
-failed, and which had nothing to check. On the page, **Check the Data Cube**
+integrity checks on the result, and says which passed, which failed, and
+which had nothing to check. It holds the whole cube in memory while it does, so
+a cube larger than the memory of your computer (or, on the page, of the browser's
+tab) cannot be checked. On the page, **Check the Data Cube**
 does both at once: see [Checking](tools.md#checking).
 
 If you run the W3C's own integrity queries instead, normalise the cube first,
