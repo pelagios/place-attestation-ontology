@@ -11,6 +11,28 @@ marked `owl:deprecated` with a pointer to its replacement, for at least one
 release before it is removed. The changes recorded under 0.5.0 and earlier
 were made under the earlier policy.
 
+## Unreleased
+
+### Years before the common era
+
+- PLATO's years are now said, everywhere, to be historical: `-0500` is 500 BCE,
+  `-0001` is 1 BCE, and there is no year 0 (pelagios/plato-tools#43). The JSON
+  Schema had given `-0500` as 500 BCE and called the value ISO 8601, in which it
+  is 501 BCE, and the ontology recommended `xsd:gYear`, which counts as ISO 8601
+  does. The ontology (`plato:start_earliest`), the schema's `isoOrYear`, the
+  context's note on untyped bounds and the guide now say that a plain string has PLATO's
+  years, that a typed literal has its datatype's (500 BCE is
+  `"-0499"^^xsd:gYear`), and that a date is converted when it passes to or from
+  a format that follows ISO 8601, Linked Places Format among them. Years of
+  `-100000` and earlier are round figures, and are not converted.
+- This is a change of wording: no pattern, term or key changes, and a document
+  that validated before still does. Data whose years BCE were written as ISO
+  8601 has them were always a year out against the schema's example, and should
+  be corrected. A typed literal written from `-0500` unchanged should be
+  written again.
+- The guide has a section, *Years before the common era*, on its linked data
+  page.
+
 ## 0.9.0-alpha.3
 
 Released 2026-11-16. A figure's `attributes` may take a list of values, the

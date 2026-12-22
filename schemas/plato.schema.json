@@ -11,7 +11,7 @@
     },
     "isoOrYear": {
       "type": "string",
-      "description": "ISO 8601 date/time or a signed integer year of at least four digits (e.g. '-0500' for 500 BCE, '-12000' for 12,000 BCE); deep-time years have as many digits as they need.",
+      "description": "A date or date and time in the form of ISO 8601, or a signed integer year of at least four digits (e.g. '-0500' for 500 BCE, '-12000' for 12,000 BCE); deep-time years have as many digits as they need. Years before the common era are historical, not ISO 8601's: '-0001' is 1 BCE, the next year is '0001', and there is no year 0 (ISO 8601 has one: its '0000' is 1 BCE and its '-0499' is 500 BCE). Convert them when exchanging dates with a format that follows ISO 8601, such as Linked Places Format or a typed xsd:gYear.",
       "pattern": "^-?\\d{4,}(-\\d{2}(-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?Z?)?)?)?$"
     },
     "precision": {

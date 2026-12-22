@@ -84,6 +84,10 @@ URLs.
 
 ## Keys and terms
 
+Years have at least four digits, and one before the common era has a minus
+sign: `-0500` is 500 BCE. There is no year 0, which is not how ISO 8601 counts
+(see [Years before the common era](linked-data.md#years-before-the-common-era)).
+
 JSON keys are camelCase (`startEarliest`, `formStatus`); the ontology's
 properties are snake_case (`start_earliest`, `form_status`). The context maps
 one to the other. The fixed values for keys such as `formStatus` are the full
