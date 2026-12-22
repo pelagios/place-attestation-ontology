@@ -22,7 +22,8 @@ on a map and adds the locations you draw there: see
 [placing on the map](#chora). **Georeference a map** places a picture of a map
 of your own on the world map: see [georeferencing a map](#georeference-a-map).
 Not sure where to start? [Methodos](#methodos) leads you through a whole
-workflow, step by step, from three questions.
+workflow, step by step: the commonest starts from the top of the page, the others
+from two questions.
 
 ## What it reads and writes
 
@@ -1640,12 +1641,15 @@ each step is one of the tools described above, named with what it does, and
 Methodos keeps track of which steps are done. The workflows are named in plain
 English; the tools keep their Greek names.
 
-### The three questions
+### Finding your workflow
 
-Press **Not sure where to start? Answer three questions**, in the right-hand
-column of the page (on a narrow screen, near the top), or choose the
-**Methodos** card among the tools. Three questions choose
-a workflow:
+To put a list of places on a map, press **Start with a spreadsheet** or
+**Paste a list of names** at the top of the page: that is
+[Map your data](#methodos-map-your-data), with nothing to answer first. For
+anything else, press **Answer two questions** in the right-hand column of the
+page (on a narrow screen, near the top), or choose the **Methodos** card among
+the tools. Two questions, and a few details where they are needed, choose a
+workflow:
 
 1. **What do you have?** A list of place names (a spreadsheet or CSV), a text
    that names places, an edition in TEI, annotations from Recogito, a dataset
@@ -1655,7 +1659,7 @@ a workflow:
    dataset, checked; a file in another format; a match of two datasets;
    a map image for Wikipedia or Commons; figures as a Data Cube; or *I am
    not sure: show me what the tools can do*.
-3. **Anything of these?** Only the yes-or-no questions the workflow needs and
+3. **A few details.** Only the yes-or-no questions the workflow needs and
    the first two answers left open; and, for a workflow that publishes, or that gives regions or traced places
    addresses of their own, the base address they are given under (see
    [below](#methodos-base-address)).
@@ -1679,7 +1683,7 @@ The same answers always give the same workflow. Nine workflows exist so far:
 Once the questions are answered, the workflow's steps are listed, with any
 steps your answers leave out and, for a workflow that reads an edition or
 annotations, or matches two datasets, what it cannot carry from your files; **Follow** with the
-workflow's name begins it. While you follow it, the same list is folded in
+workflow's name (for Map your data, **Start**) begins it. While you follow it, the same list is folded in
 the tracker under **What this workflow cannot carry**.
 *I am not sure* leads instead to the tools' cards (**Show me the tools**):
 each card says what its tool does. Any other answers say that there is no
@@ -1731,204 +1735,163 @@ kinds:
 **Back a step** undoes the last step done, so that it is to do again.
 **Leave the workflow** ends it and lets go of everything Methodos kept for it
 in this browser. A workflow chosen but not yet begun can be let go with
-**Discard this workflow**.
+**Discard this workflow**. In Map your data the same button is **Stop and
+discard…**, and it asks first.
 
 (methodos-map-your-data)=
 ### Map your data
 
-From a list of place names to places identified in the World Historical
-Gazetteer, located, checked, seen on a map and downloaded, and published if
-you say so.
+You have a list of places, and you want each one on a map with a link to a
+record of it that others can use. Each name is looked up in the World
+Historical Gazetteer (WHG), a free index of historical places. You choose
+which suggestion, if any, is your place, and you get your table back with a
+link and a map location for each match. You can go on to publish the result,
+but nothing here requires it.
 
-**In plain words.** This workflow names each step by what you do, with the
-name of the tool that does it small beside it. The list of tools on the left
-likewise names each tool by what it does, with its Greek name small beside
-that: *Guided steps* (Methodos), *Read my table* (Hermes), *Check*
-(Elenchos), *Convert* (Metaphrasis), *Count and compare* (Arithmos), *Find
-in gazetteers* (Krisis), *Map* (Chora), *Publish* (Agora) and *Compare
-versions* (Mneme). At each step the page shows the step's own action.
-Everything else the tools can do with the file is folded under **More
-options (for experts)**, and none of it is needed for the workflow.
+**To begin**, press **Start with a spreadsheet** at the top of the page and
+choose your file (`.xlsx` or CSV), or press **Paste a list of names** and
+paste one name to a line. If you have already chosen a table in *Choose your
+data*, the page offers the same thing beside it: **Find them and put them on
+a map**. The first time, a card then asks to
+[allow the World Historical Gazetteer](#allowing-whg).
 
-**What you need first.** The lookups in the World Historical Gazetteer need an
-account of your own with WHG, enrolled in WHG's beta, and a WHG token. That
-covers the regions, where the table gives them, the places in step 4, and
-finding a record whose location you adopt on the map. To get the token, sign
-in at [whgazetteer.org](https://whgazetteer.org/) with ORCiD, open your
-**Profile** and generate an **API Token**. You give the token in the lookup
-panel (see [the WHG token](#the-whg-token)). The rest of the workflow needs
-no account. A [Scope](#scope), set from the tracker, confines every lookup
-the workflow makes.
+**What you need first.** An account of your own with WHG, enrolled in WHG's
+beta, and its token. It is free. To get the token, sign in at
+[whgazetteer.org](https://whgazetteer.org/) with ORCiD, open your **Profile**
+and generate an **API Token**. The page asks for it at step 4, with a link to
+the same place (see [the WHG token](#the-whg-token)). The other steps need no
+account.
 
-Because the page can be allowed to reach another site only as it loads, a
-workflow with a lookup in WHG asks about it as you begin it, not at step 4,
-when work is already done. A card above step 1 asks **Allow the World
-Historical Gazetteer now?**, names the step that will use it, and says that
-nothing is sent by allowing it. **Allow, and load the page again** records
-the permission, as the **Permissions** panel does, and loads the page once
-more at once, with your workflow kept. **Decide later** allows nothing, and
-you are asked at the lookup, as before. A permission you have set to Never is
-not asked about again.
+**What leaves your computer.** Your file stays on it. At step 4, before
+anything goes, the page says in one sentence what WHG will be sent: the names
+of your places, and anything else you have asked to be used, such as their
+countries. Nothing goes until you press the button. Your work is kept in this
+browser, so you can close the page and come back to it, but not from another
+browser or computer unless you save the project (**Save, open or share the
+project**, in the list of steps).
 
-The questions under 3 are:
+**The words used.** A *suggestion* is a record WHG offers for one of your
+places. A *match* is a suggestion you have accepted. The name of the tool
+that does a step is small beside it, and what the tools can do beyond the
+step is folded under **More options (for experts)**. None of that is needed.
 
-- *Does the table say which region each place is in (a parish, a county)?*
-- *Some places may not be found. Do you want to place them by hand on a map
-  afterwards?*
-- *Will you publish the result?* (asked only when you wanted places on a map)
-- *Will you create Wikidata items for the places no gazetteer knows (a batch
-  you run in QuickStatements yourself)?* Asked last (see
-  [Wikidata items](#wikidata-items)).
-- When the table gives regions, or you will publish, *Under what base address
-  will your places, and any regions, have web addresses of their own?* It is
-  optional: leave it empty if you have no web site for your places. They, and
-  any regions, then have working ids for now, under a temporary address, and
-  your own address is asked for when you publish (see
-  [the base address](#methodos-base-address)).
+(allowing-whg)=
+**Allowing WHG.** WHG is another web site, so your browser must allow the
+page to reach it, and that can only be done as the page loads. The card asks
+at the start, before there is work to interrupt. **Allow, and reload** loads
+the page once more with your work kept, and sends nothing. **Ask me later**
+leaves the question to step 4. If you have set WHG to *Never* in
+**Permissions**, you are not asked.
 
-Each answer is no unless you say yes, so a list of names needs none of them:
-the steps and **Follow** are shown as soon as the first two questions are
-answered.
+The steps are below, numbered as they are when no extra is asked for. The
+steps with nothing for you to decide run by themselves and tick themselves
+off. One that finds something wrong stops and says what.
 
-The steps, with the tool that does each. They are numbered here as they are
-when every answer is no. A step that only a yes brings is described where it
-comes, without a number of its own; in the tracker it is numbered with the
-rest, and the steps after it are one higher.
+1. **Check your columns.** The page has guessed what each column of your
+   table holds. Change any that is wrong (see
+   [your own table of places](tables-of-places.md)), then press **The columns
+   are right**. A table with no column of ids needs its rows numbered: press
+   **Number the rows and continue**. If a column says which county or parish
+   each place is in, the page offers to look for each place inside its own
+   region, which helps with common names (see
+   [below](#map-your-data-extras)).
+2. **Check the table.** By itself. If a location in your table cannot be
+   read, the row is named, and you can correct the file or go on without it.
+3. **Prepare your places.** By itself: the table is read into a PLATO
+   dataset, which the later steps work on. The places have working ids for
+   now. Web addresses of their own matter only if you publish.
+4. **Find your places in WHG.** Give your token, read what will be sent, and
+   press **Look up** *n* **places in WHG**. If you know roughly where or when
+   your places were, **Narrow the search** first, by country, area, kind of
+   place or date (the other tools call this the [Scope](#scope)). Take care:
+   anything outside is left out, even the right answer. How many searches
+   that is, and how much of a day's allowance, is under **Details**. Other
+   forms of the names, their language and the searches exactly as sent are
+   under **More ways to look up (for experts)**.
+5. **Decide which matches are right.** For each place, choose **Same place**
+   for the suggestion that is yours, or **None of these**. The clear matches
+   can be accepted together: read them all the same. **Show the suggestions
+   on a map** tells apart places that share a name. A place you do not decide
+   on is left without a match. When you have finished, press **Save my** *n*
+   **matches and go on** (see [reviewing matches](#match-review)).
+6. **Save your decisions.** By itself: each match is written into your
+   places, with who made it, when, and which suggestion it answers.
+7. **Use the locations of the matches.** The page says how many of your
+   matched places can take a location from WHG, and names each that cannot,
+   with why. **Add the** *n* **locations** adds them. **Go on without them**
+   leaves your places as they were. A location in your own table is always
+   kept. Each one added is a single point, even for a river or a county, and
+   is recorded with where it came from, in your name. A source that does not
+   say whether its locations may be reused is left out unless you tick the
+   box that names those places: a note of your choice, with your name, is
+   then written into the data. A source that does not allow copying is never
+   copied. While this is the last step done, **Undo** takes the locations out
+   again.
+8. **Check the result.** By itself.
+9. **Compare the result with what you began with.** By itself: that nothing
+   was lost or changed.
+10. **See your places on a map.** Press **See your places on the map**. The
+    places are listed beside it, and those without a location are named. Look
+    for any that are not where you expect: choose one to see it closer, or to
+    put it on the map by hand, and then save there. When you are satisfied,
+    press **Looks right: go on to download**.
+11. **Choose a format and download.** The format chosen first is the one you
+    probably want, *A spreadsheet: one row per place*: your own columns as
+    they were, then the match and the location. It is a summary, and cannot
+    be read back in. Press **Download**.
 
-1. **Check your columns** (Hermes). Yours: check that each column of the
-   table is read as what it holds, in the Columns panel (see
-   [your own table of places](tables-of-places.md)), change any that is not,
-   then say the step is done.
-2. **Check the table** (Elenchos). Run the [check](#checking).
-3. **Prepare your places** (Metaphrasis). Run the
-   [conversion](#converting): it makes a PLATO dataset of the table (PLATO
-   JSON), which the rest of the workflow works on. Where the table gives
-   regions, they are made from the table when it is converted, with
-   addresses of their own under the base address you gave (it is the one in
-   **Options**, *Web address for your identifiers*; see
-   [the base address](tables-of-places.md#place-ids-and-the-base-address)),
-   or, if you gave none, under a temporary one.
+The page then says how many of your places were matched, and names those that
+were not, with a way back to them. It also offers:
 
-   *Only if the table gives regions:* **Find the regions your places are in,
-   the widest first** (Krisis). Yours, in the region review (**Review the
-   regions level by level**): the regions are looked up level by level, from
-   the widest, each level within the match of the level above. The step is
-   done only when every region is settled. The detail of the region review
-   is in [reviewing regions, level by level](#region-review).
-4. **Find your places in WHG** (Krisis). Where the table gives regions, the
-   places are looked up within their regions. The workflow's
-   [Scope](#scope), if one is set, applies too: its kinds of place, years
-   and sources to every place, and its Where to a place whose regions say
-   nothing of where to look. The lookup needs your WHG token and your
-   permission (see [reviewing matches](#match-review)). Its other choices
-   (another service, each place's other names and spellings, the language of
-   the names, filters, and the first queries exactly as they would be sent)
-   are under **More options (for experts)**.
-5. **Decide which matches are right** (Krisis). Yours: decide on each
-   suggested match, as in [reviewing matches](#match-review).
+- **Download the full dataset** (PLATO JSON): everything, with who decided
+  each match. Keep this one to carry on later or to publish.
+- **A file for WHG** (Linked Places Format): the page says how many of your
+  places WHG would accept and, for those it would refuse, why and what would
+  put it right. Nothing is changed or made up to make a place pass.
+- **Make a map image**, **Another format**, and **Start another list**.
 
-   *Only if you said you would create Wikidata items:* **Create Wikidata
-   items for the places no gazetteer knows** (Krisis). Yours: with the
-   review open, use its panel *Wikidata items for the places no gazetteer
-   knows* (see [Wikidata items](#wikidata-items)), then press **This step is
-   done**. The step is done with the review as it stands, whether or not an
-   item was recorded, and the next step writes any Q-id recorded into the
-   dataset as an identity.
-6. **Save your decisions** (Krisis). Press **Save your decisions**, below
-   the review. It offers two choices: *Add my decisions to my places (the
-   usual choice)*, whose result is compared with what you began with, to
-   show that nothing was lost or changed; and *Only my decisions, as a file
-   of their own, to add to a dataset later*. Keep the first for this
-   workflow. If you choose the second, the tool saves a file of only your
-   decisions, but it does not count that as this step: the steps after it
-   need your places, with the decisions added, to locate, check or show on
-   the map. It says so, and you choose the first and save again. What
-   happens to an answer you
-   change later, and the list of suggestions for publishing, are under
-   **More options (for experts)** there; neither is needed to save your
-   decisions.
+(map-your-data-extras)=
+**Extras.** To plan any of these from the start, press **Answer two
+questions** instead, say that you have *a list of place names* and want
+*places on a map*, and answer yes under **A few details**. Each answer is no
+until you change it. A yes adds the steps described here, and the steps after
+them are then numbered higher.
 
-   Where the table gives regions, the step is **Save your decisions, with
-   the region each place is in**. Export the suggestions first (**Export the
-   suggestions as a candidate set**, which is not folded away at this step),
-   so that each identity records the candidate it answers (`promotedFrom`).
-   The places stay `ContainedIn` the regions made from the table, and each
-   region gets your identification of it with the gazetteer's record, as
-   described under [what is written](#region-review). If you gave a base
-   address, and the one in **Options** has since been changed to another,
-   pressing **Save your decisions** says so in the review, and still
-   writes, for the address the review was saved with: set **Options** back
-   to it if your places keep that address. (The message calls the button
-   *Finish*, its name outside this workflow.) Nothing is said if **Options**
-   has been emptied, or if you gave no base address and the regions have a
-   temporary one.
-7. **Use the locations of the matches** (Chora). Nothing is copied unasked.
-   The tracker first counts what it would do: how many of the matched places
-   have a location that can be used, and why each of the others has not
-   (already located, no location on record, a licence not stated, a source
-   that does not allow copying, or more than one location to choose from,
-   which is left for you to place by hand). Nothing is taken until you press
-   **Use the locations of** *n* **places**; **Go on without them** leaves
-   the dataset as it was. Each location is the one point the gazetteer gives
-   for the record, not its full shape, and is recorded with where it came
-   from, in your name. A record whose source does not allow copying is never
-   copied. One whose source has no licence stated is left out unless you
-   tick the box that says *use them anyway (recorded)*: that choice holds
-   for this batch only, and your name and the choice are written into the
-   note of each such location, where anyone reusing your data can read it.
-   While this is the last step done, **Undo: take those locations out
-   again** puts the workflow back at the step, with the dataset as it was.
+- *The table says which region each place is in.* After step 3 comes **Find
+  the regions your places are in, the widest first**: the regions are looked
+  up level by level, each within the match of the level above, and the step
+  is done when every one is settled (see
+  [reviewing regions, level by level](#region-review)). The places are then
+  looked up inside their regions. Step 6 becomes **Save your decisions, with
+  the region each place is in**, and is yours: export the suggestions first
+  (**Export the suggestions as a candidate set**), so that each match records
+  the suggestion it answers (`promotedFrom`), then press **Save your
+  decisions**. The places stay `ContainedIn` their regions, and each region
+  gets its own match, as described under [what is written](#region-review).
+- *Places to put on the map by hand.* After step 7 comes **Draw or trace the
+  places still without a location**. **Open the map** opens [the map](#chora)
+  on your places. Draw or trace them there, or take a location from a
+  gazetteer (see
+  [adopting a location from a match](#adopting-a-location-from-a-match)), and
+  save. The save does the step, if the dataset open there is the one the step
+  sent; if not, the page says why. With nothing to draw, press **Nothing to
+  draw: go on with this dataset**.
+- *Wikidata items.* After step 5 comes **Create Wikidata items for the places
+  no gazetteer knows**, for places with no match. It is advanced, and needs a
+  Wikidata account (see [Wikidata items](#wikidata-items)). Press **This step
+  is done** when you have finished, whether or not you recorded an item.
+- *Publishing.* After step 11 come the four parts of
+  [publishing your dataset](#publishing-your-dataset). At each, the page says
+  which entry to choose in the list beside **Prepare**, and what it does.
 
-   *Only if you said you would place places by hand:* **Draw or trace the
-   places still without a location** (Chora). Yours: **Open the map**, in
-   the tracker or under the step's title, opens [the map](#chora) on the
-   step's dataset, with the workflow still beside it. Draw or trace the
-   places there, or take a location from a gazetteer's match (**Adopt**: see
-   [adopting a location from a match](#adopting-a-location-from-a-match)),
-   and save the dataset. Once the save passes its check, the step is done
-   with the file it wrote, which is also chosen in *Choose your data*, and
-   the map says so: **Leave the map** to carry on. A save made from a
-   dataset other than the one that went to the step does not do it, and the
-   tracker and the save say why. To use a dataset saved some other way,
-   choose it in *Choose your data* and press **This step is done**. **This
-   step is done** with the dataset that went to the map, unchanged, is
-   refused, since nothing drawn there is in it; if there was nothing to
-   draw, press **Nothing to draw: go on with this dataset**.
-8. **Check the result** (Elenchos).
-9. **Compare the result with what you began with** (Mneme), as in
-   [comparing two versions](#comparing-two-versions): the result is compared
-   with the dataset made from the table.
-10. **See your places on a map** (Chora). Yours: **See your places on the
-    map** opens [the map](#chora) on the result, and the tracker says how
-    many locations are on record. Say when you have looked (**This step is
-    done**), and the step is done. A place you put there by hand is kept by saving on the map, and
-    the workflow then carries on with the file saved.
-11. **Download your results** (Metaphrasis). The list beside **Convert**
-    offers first *A spreadsheet: one row per place (CSV)*, then *A file for
-    the World Historical Gazetteer (Linked Places Format v2)*, then the
-    formats there were before them (PLATO JSON among them). The one the
-    workflow was begun for is chosen: the spreadsheet if you wanted places
-    on a map, PLATO JSON if you wanted a published dataset.
-    - The spreadsheet has one row for each place, with its match and its
-      location. It is a summary to read, not the whole dataset, and cannot
-      be read back in: keep the PLATO JSON as the dataset itself.
-    - The file for WHG comes with a plain verdict above its report: how
-      many of your places WHG would accept, and, for those it would refuse,
-      why, and what would put it right. Nothing in a place is changed or
-      made up to make it pass.
-    - Before a format is written that cannot hold everything in your
-      decisions, the step says what it leaves out.
-    - The dataset is PLATO JSON by now, and a file is not converted into
-      its own format: where the workflow was begun for PLATO JSON, the step
-      says **Ready to download**, with a **Download** button, and is done
-      once you have downloaded it.
-
-    *Only if you will publish:* the four parts of
-    [publishing your dataset](#publishing-your-dataset), by Agora: **Give
-    every place and source a permanent address**, **Write the FAIR report**,
-    **Build the web site** and **Write the permanent-address rules**. At
-    each, the workflow says which entry to choose in the list beside
-    **Prepare**, and what it does.
+If you already have a web address for your places, give it in the same form,
+under **I already have a web address for these places** (shown when the table
+gives regions, or you will publish). You can leave it empty: working ids are
+used, and you are asked again only if you publish (see
+[the base address](#methodos-base-address)). If you gave an address and then
+change the one in **Options**, saving the decisions says so, since it writes
+for the address the review was saved with: set **Options** back to it if your
+places keep that address.
 
 (methodos-places-from-tei-or-recogito)=
 ### Places from an edition (TEI), and Places from Recogito
@@ -2124,10 +2087,10 @@ of yours, such as `https://example.org/my-map/`), and a World Historical
 Gazetteer token for the lookup (see
 [Map your data](#methodos-map-your-data), *What you need first*).
 
-1. **Say what you have.** On the tools' page, choose **Not sure where to
-   start? Answer three questions**. Say you have *A list of place names*,
-   and that you want *A map image for Wikipedia or Commons*. Give the base
-   address. Follow the workflow.
+1. **Say what you have.** On the tools' page, press **Answer two
+   questions**. Say you have *A list of place names*, and that you want *A map
+   image for Wikipedia or Commons*. Give the base address. Follow the
+   workflow.
 2. **Paste the names.** Under *Choose your data*, open **Or paste a list of
    names** and paste one name on each line. They are read as a small table:
    each name, and an id made from it. A name in Greek or Cyrillic is given

@@ -103,21 +103,24 @@ reach that format belongs in a name or a source.
 
 The tools' guided workflow, {ref}`Map your data <methodos-map-your-data>`, takes a
 table of places from its columns to a map in eleven steps, and is the way to do
-this on the page: it chooses each step's tool, hands each step's file to the
-next, and keeps your place if you leave and come back. Start it from *Start* on
-the page, and choose your CSV file. You need an account of your own with the
-World Historical Gazetteer (WHG) and a WHG token for step 4, and you give your
-permission for the lookup then (see {ref}`the WHG token <the-whg-token>`).
+this on the page: it runs the steps that need nothing from you, hands each
+step's file to the next, and keeps your place if you leave and come back. Press
+**Start with a spreadsheet** at the top of the page, and choose your CSV file.
+You need an account of your own with the World Historical Gazetteer (WHG) and a
+WHG token for step 4 (see {ref}`the WHG token <the-whg-token>`). The page asks
+at the start whether it may reach WHG, and nothing is sent until step 4. (The
+pictures on this page were taken before the workflow's wording was revised, so
+some buttons in them have other names.)
 
-**Steps 1 to 3: the table, checked and converted.** The columns table shows each
-column, three examples of it, and what it will be read as. Check it before you go
-on:
+**Steps 1 to 3: the table, checked and converted.** The page shows each column,
+a few examples of it, and what it will be read as. Check it before you go on:
 
 ```{image} _static/places-in-a-text-columns.jpg
 :alt: Step 1 of Map your data, with the workflow's steps listed beside it. The table "Which column holds what" for the table of the example. Each column has three examples and a choice of what it is read as: id as Place id, name as Name, language as Language of the name, source as Source, locator as Where in the source. Below it, the reading option "Rows with the same id are one place" is ticked.
 ```
 
-Tick **Rows with the same id are one place**: several rows have the same id, and
+Open **More about reading the table** and tick **Rows with the same id are one
+place**: several rows have the same id, and
 without the option that is a problem. The check then says *No problems found.
 Read 197 rows, 27 places, 197 attestations*, and warns, once, that the rows of 26
 places give different names, so that the label of each is its id. That is the
@@ -125,28 +128,28 @@ warning described above, and it is what was meant. Step 3 converts the table to
 PLATO JSON, which keeps everything the table says.
 
 **Step 4: look the places up, in Pleiades only, and in Latin.** Before you send
-anything, the page says exactly what would be sent. Two settings make the
-difference for a list of ancient places, and both are in the tracker and the lookup panel,
-not hidden:
+anything, the page says what would be sent. Two settings make the difference for
+a list of ancient places:
 
 - **Look only in Pleiades.** WHG holds many gazetteers, and a place such as
   Athens has records in a dozen of them. It answers a search with its best ten
   records by default, and the records of the other gazetteers can crowd
   Pleiades' out. In the example, looking in every source found a Pleiades record
   for 14 of the 27 places among the first ten; looking only in Pleiades found
-  one for all 27, by the Latin name alone. In the tracker, press **Edit** beside
-  *Scope*, and under **Only these sources** tick Pleiades. The preview then says
-  that the Scope is sent as namespaces and shows the first queries with
-  `"namespaces":["pl"]`.
-- **Give the dataset's language.** Each query is sent with its language where it
-  has one. A place's label here is its id, which has none, so the preview may say
-  that most of the queries "are sent with no language". Under *More options*,
-  give the dataset's language as `la` (type "latin" and choose it from the list),
-  and the preview then says that a name with no language is sent as `la`.
+  one for all 27, by the Latin name alone. Press **Narrow the search**, and
+  under **Only these sources** tick Pleiades. The list of steps then says what
+  the search is narrowed to, and the searches exactly as sent, under **More ways
+  to look up (for experts)**, have `"namespaces":["pl"]`.
+- **Give the language of the names.** Each name is sent with its language where
+  it has one. A place's label here is its id, which has none, so **Details** may
+  say that most of the names "are sent without a language". Under **More ways to
+  look up (for experts)**, give the language as `la` (type "latin" and choose it
+  from the list), and **Details** then says that names with no language of
+  their own are sent as `la`.
 
-Then **Send the queries**. Each place's label is sent, and nothing else unless
-you have asked. The lookup uses a few requests of the 5,000 a day that WHG allows
-each token.
+Then press **Look up 27 places in WHG**. Each place's label is sent, with its
+language and how you narrowed the search, and nothing else unless you have asked.
+The lookup uses under 1% of what WHG allows each token in a day.
 
 **Step 5: decide which matches are right.** What comes back is a list of
 suggestions, and **a suggestion is a claim by no one until you decide**. For each
@@ -181,14 +184,15 @@ Choose **Same place** for the record you accept, and the matches you accept for 
 place are written together as one statement, with you as its author. The page
 asks for your name, as the reviewer, before the first.
 
-**Steps 6 and 7: save the decisions, and take the locations.** *Save your
-decisions* adds your decisions to the places. *Use the locations of the matches*
-then adds, for each matched place, the one point WHG gives for the record, as a
-located statement that cites the gazetteer and carries its licence. Nothing is
-taken until you press the button, and *Undo* takes it out again. A record with
-no position gives none.
+**Steps 6 and 7: save the decisions, and take the locations.** Press **Save my** *n*
+**matches and go on**, and your decisions are added to the places. *Use the
+locations of the matches* then adds, for each matched place, the one point WHG
+gives for the record, as a located statement that cites the gazetteer and carries
+its licence. The places that cannot take one are named, with why. Nothing is taken
+until you press the button, and **Undo** takes it out again. A record with no
+position gives none.
 
-**Steps 8 and 9: check the result and compare it.** The check reads the dataset
+**Steps 8 and 9: check the result and compare it.** Both run by themselves. The check reads the dataset
 again (in the example, 27 places and 239 attestations: the 197 of the table, and
 a match and a location for each of 21 places), and the comparison shows that
 nothing you began with was deleted or changed.
@@ -213,8 +217,8 @@ it by name in the list of places) and press **Find in a gazetteer…**. The pane
 language, and where it looks) before it sends anything. It then draws each
 candidate as a numbered marker on the map, listed in order of distance from the
 place's own location, and nothing is chosen for you: a marker is a suggestion
-until you adopt it. The Scope of the workflow, Pleiades in this example, applies
-here too.
+until you adopt it. What you narrowed the search to, Pleiades in this example,
+applies here too.
 
 ```{image} _static/places-in-a-text-candidates.jpg
 :alt: The map in step 10 after looking Alexandria up from its card. Ten numbered markers, the candidates, lie between Egypt and Afghanistan. The card on the left lists candidate 1, a Pleiades record in Afghanistan, with the label "same spelling".
@@ -225,9 +229,9 @@ are spread from Egypt to Afghanistan, and the first of them, the one that matche
 the spelling exactly, is in Afghanistan. A list of names and scores does not show
 that; the map does. This is also why the page never accepts such a place in bulk.
 
-**Step 11: write the results out.** The format beside **Convert** starts as a
-spreadsheet that summarises your decisions; choose the format you want in the
-list. PLATO JSON keeps everything, and Linked Places Format is the one that other
+**Step 11: download the results.** The format chosen first is a spreadsheet that
+summarises your decisions; choose the one you want in the list, and press
+**Download**. PLATO JSON keeps everything, and Linked Places Format is the one that other
 Pelagios tools read.
 
 ## 3. The addresses, and Linked Places Format
