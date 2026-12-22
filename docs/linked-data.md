@@ -128,6 +128,34 @@ own way: JSON-LD writes a whole number as `xsd:integer` and any other as
 `xsd:decimal`, and Turtle written by hand may use any of these or
 `xsd:float`. All are accepted, and a tool reading PLATO should compare the
 values, not their types: `1`, `1.0` and `1.0E0` are the same certainty.
+
+## Years before the common era
+
+PLATO writes years as historians do. `-0500` is 500 BCE, `-0001` is 1 BCE, and
+the year after it is `0001`: there is no year 0.
+
+ISO 8601, the international standard for dates, counts differently. It has a
+year 0, which is 1 BCE, so every earlier year is one less than the historian's:
+
+| The year | In PLATO | In ISO 8601 |
+|---|---|---|
+| 500 BCE | `-0500` | `-0499` |
+| 2 BCE | `-0002` | `-0001` |
+| 1 BCE | `-0001` | `0000` |
+| 1 CE | `0001` | `0001` |
+
+This matters when dates pass between PLATO and something that follows ISO 8601:
+Linked Places Format, and dates in RDF that carry a type (`xsd:gYear`,
+`xsd:date`, `xsd:dateTime`). A date copied across unchanged is a year out. So
+500 BCE in RDF is either the plain text `"-0500"`, which is PLATO's own, or
+`"-0499"^^xsd:gYear`, whose type says that it follows the standard. PLATO tools
+converts in both directions; a program of your own must do the same.
+
+Two more rules. A year of `-100000` or earlier is a round figure ("575 million
+years ago"), so it is never changed. And a date in the year 0 is a mistake in
+PLATO data: PLATO tools' check warns of it, because it usually means that the
+dates were written as ISO 8601 has them, and that every one before the common
+era needs one more.
 PLATO tools writes a whole number as `xsd:integer` and any other as
 `xsd:double`, as JSON-LD does.
 

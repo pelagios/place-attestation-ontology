@@ -2146,16 +2146,26 @@ plato:start_earliest
     rdfs:comment """
         The earliest possible start date for this timespan. Together with
         start_latest, defines the uncertainty range for when the interval began.
-        Use ISO 8601 format (e.g., '1453-05-29') or a year of at least four
+        Write a date in the form of ISO 8601 (e.g., '1453-05-29') or a year of at least four
         digits ('0921', '-12000') for year-level precision; deep-time years
-        have as many digits as they need, as in xsd:gYear. May be null for unknown or deliberately
+        have as many digits as they need. May be null for unknown or deliberately
         open-beginning intervals.
 
+        Years before the common era are historical, as historians write them, and not those of
+        ISO 8601: '-0500' is 500 BCE, '-0001' is 1 BCE, the year after it is '0001', and there
+        is no year 0. ISO 8601 and XSD 1.1 count astronomically, with a year 0 ('0000' is 1 BCE
+        and '-0499' is 500 BCE), so a year before the common era is converted wherever it passes
+        to or from a format that follows them, Linked Places Format among them. A year of -100000
+        or earlier is a round figure and is the same in both.
+
         The range is rdfs:Literal rather than a single datatype, because one
-        property carries values of three shapes. A plain string is conformant;
+        property carries values of three shapes. A plain string is conformant,
+        and is in the historical years above;
         a producer that can type by shape should emit xsd:gYear for a year,
         xsd:date for a day and xsd:dateTime otherwise, so that a store can
-        index and compare the bounds. The same applies to start_latest,
+        index and compare the bounds. A typed literal means what its datatype
+        says, so its year is astronomical: 500 BCE is the plain string '-0500'
+        or "-0499"^^xsd:gYear. All of this applies equally to start_latest,
         end_earliest and end_latest.
     """@en ;
     rdfs:domain plato:Timespan ;

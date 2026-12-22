@@ -243,6 +243,12 @@ So a file in the tables or in Linked Places Format shows the dataset as it
 stands now. It never shows a withdrawn statement as current, a denied market
 as a market, or one figure from a table as a fact about the whole place.
 
+**Years before the common era keep their meaning.** PLATO writes 500 BCE as
+`-0500`; Linked Places Format, and dates with a type in linked data, write it
+as `-0499`. The tools convert in both directions, so the year you gave is the
+year the file says (see
+[Years before the common era](linked-data.md#years-before-the-common-era)).
+
 **Web addresses for your identifiers.** PLATO fixes how the spreadsheet
 tables' identifiers become web addresses, so that every tool gives the same
 ones. The base is the one given for the conversion, if any (on the page,

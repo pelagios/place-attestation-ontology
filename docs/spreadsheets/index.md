@@ -48,8 +48,9 @@ locations, types, relations, connections and properties becomes one attestation.
    `source_id` and `date` on every row.
 4. **Write the date as your source gives it**, or `undated`. Then, if you can,
    put the earliest and latest years in `from` and `to`, with **at least four
-   digits**: `0921`, not `921`. Years BCE take a minus sign, and deep time
-   as many digits as it needs (`-12000`). For a single year, put it in both. Leave `to` empty if
+   digits**: `0921`, not `921`. Years BCE take a minus sign (`-0500` is
+   500 BCE, and there is no year 0), and deep time as many digits as it needs
+   (`-12000`). For a single year, put it in both. Leave `to` empty if
    the end is unknown.
 5. **Some columns take a fixed word**, such as `Headword` or `ContainedIn`.
    Use it exactly as written, with the same capital letters. The workbook

@@ -163,7 +163,7 @@ addresses. Every column is matched to exactly one of these:
 | Source | The source the row comes from: a title, or a web address |
 | Where in the source | Where in that source the row's statement is found: a page, a folio, a passage such as `7.praef.4`. Guessed from a heading of `locator`, `locus`, `passage` or `folio` |
 | Date, as the source writes it | The date in the source's own words |
-| Earliest date, Latest date | A year (such as `-0500` or `1066`) or an ISO date |
+| Earliest date, Latest date | A year (such as `1066`, or `-0500` for 500 BCE) or an ISO date |
 | Region it lies in | A region the place lies in, such as its parish or county, at a level (see [The regions a place lies in](#the-regions-a-place-lies-in)) |
 | Regions, to split into levels | Several regions in one cell, such as "Rotherhithe, Surrey, England" |
 | Keep as a note | Carried in the attestation's notes, as "column: value" |
