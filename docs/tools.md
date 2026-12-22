@@ -163,10 +163,13 @@ computer (see [who sees what](#which-map-and-who-sees-what)).
 against PLATO's JSON Schemas; spreadsheet tables against their table
 definitions, and against the rules those definitions cannot state, such as
 that a relation names a place or something else, one or the other; linked
-data against the terms the ontology defines. It also finds two mistakes no
+data against the terms the ontology defines. It also finds mistakes no
 schema can: a route or network that, through its members, is a member of
-itself; and an identity match written under one place that names another place
-as its subject.
+itself; an identity match written under one place that names another place
+as its subject; and, in PLATO JSON and Linked Places Format, one web address
+(`@id`) given to two places or to two attestations. Give each its own; or, if
+they are one place, make them one record. A dataset already published cannot
+change its addresses, so when it is published again this is only a warning.
 
 The report comes in three parts:
 
@@ -1840,9 +1843,9 @@ browser or computer unless you save the project (**Save, open or share the
 project**, in the list of steps).
 
 **The words used.** A *suggestion* is a record WHG offers for one of your
-places. A *match* is a suggestion you have accepted. The name of the tool
-that does a step is small beside it, and what the tools can do beyond the
-step is folded under **More options (for experts)**. None of that is needed.
+places. A *match* is a suggestion you have accepted. What the tools can do
+beyond the step is folded under **More options (for experts)**, and is not
+needed.
 
 (allowing-whg)=
 **Allowing WHG.** WHG is another web site, so your browser must allow the
