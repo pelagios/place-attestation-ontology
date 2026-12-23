@@ -128,6 +128,8 @@ own way: JSON-LD writes a whole number as `xsd:integer` and any other as
 `xsd:decimal`, and Turtle written by hand may use any of these or
 `xsd:float`. All are accepted, and a tool reading PLATO should compare the
 values, not their types: `1`, `1.0` and `1.0E0` are the same certainty.
+PLATO tools writes a whole number as `xsd:integer` and any other as
+`xsd:double`, as JSON-LD does.
 
 ## Years before the common era
 
@@ -156,8 +158,6 @@ years ago"), so it is never changed. And a date in the year 0 is a mistake in
 PLATO data: PLATO tools' check warns of it, because it usually means that the
 dates were written as ISO 8601 has them, and that every one before the common
 era needs one more.
-PLATO tools writes a whole number as `xsd:integer` and any other as
-`xsd:double`, as JSON-LD does.
 
 ## Text
 

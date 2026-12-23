@@ -2166,7 +2166,8 @@ plato:start_earliest
         index and compare the bounds. A typed literal means what its datatype
         says, so its year is astronomical: 500 BCE is the plain string '-0500'
         or "-0499"^^xsd:gYear. All of this applies equally to start_latest,
-        end_earliest and end_latest.
+        end_earliest and end_latest, and to the dcat:startDate and dcat:endDate of the period
+        a Gazetteer covers (dcterms:temporal).
     """@en ;
     rdfs:domain plato:Timespan ;
     rdfs:range rdfs:Literal .
@@ -2325,7 +2326,8 @@ plato:edtf_string
         Provides standardized string encoding for interchange with systems
         using EDTF. Optional but recommended for interoperability with library
         and archival systems. Example: '1453-05-29/1453-05-29' or '1450~/1453~'
-        for approximate dates.
+        for approximate dates. EDTF is part of ISO 8601, so its years before the common era are
+        astronomical, unlike those of the bounds: 500 BCE is '-0499' here.
     """@en ;
     rdfs:domain plato:Timespan ;
     rdfs:range xsd:string .
