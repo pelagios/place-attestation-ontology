@@ -24,7 +24,9 @@ were made under the earlier policy.
   years, that a typed literal has its datatype's (500 BCE is
   `"-0499"^^xsd:gYear`), and that a date is converted when it passes to or from
   a format that follows ISO 8601, Linked Places Format among them. Years of
-  `-100000` and earlier are round figures, and are not converted.
+  `-100000` and earlier are round figures, and are not converted. The same holds
+  of a gazetteer's `temporal` (`dcat:startDate`, `dcat:endDate`); an
+  `edtfString` is EDTF, so its years are ISO 8601's.
 - This is a change of wording: no pattern, term or key changes, and a document
   that validated before still does. Data whose years BCE were written as ISO
   8601 has them were always a year out against the schema's example, and should

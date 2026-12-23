@@ -519,7 +519,7 @@
         },
         "edtfString": {
           "type": "string",
-          "description": "Extended Date/Time Format representation."
+          "description": "Extended Date/Time Format representation. EDTF is part of ISO 8601, so its years before the common era are ISO 8601's, unlike those of the four bounds: 500 BCE is '-0499' here."
         },
         "sourceLabel": {
           "type": "string",
