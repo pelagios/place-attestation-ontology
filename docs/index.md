@@ -175,6 +175,10 @@ permanent addresses for your places.
 : [Annotations from Recogito](annotations.md) shows how the places you linked
   become a PLATO dataset.
 
+**My sources date things by saints' days, or by the years of a king.**
+: See [Reading historical dates](chronos.md): it turns one date, or a whole
+  column of them, into days, and keeps your source's words beside them.
+
 **My data is a road, a journey, or a network of rivers or letters.**
 : See [Routes, journeys and networks](routes/index.md), with four worked
   examples.
@@ -226,6 +230,7 @@ spreadsheets/survey-example
 annotations
 tei
 tables-of-places
+chronos
 places-in-a-text
 tools
 ```

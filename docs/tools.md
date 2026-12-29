@@ -29,6 +29,8 @@ earlier version…**, or choose what to prepare for publishing and press
 on a map and adds the locations you draw there: see
 [placing on the map](#chora). **Georeference a map** places a picture of a map
 of your own on the world map: see [georeferencing a map](#georeference-a-map).
+**Read a historical date** turns a date as your source writes it into days: see
+[reading historical dates](chronos.md).
 Not sure where to start? [Methodos](#methodos) leads you through a whole
 workflow, step by step: the commonest starts from the top of the page, the others
 from two questions.
@@ -38,6 +40,7 @@ from two questions.
 
 Your files stay on your computer. Checking, converting, comparing, matching
 two files, drawing on the map and preparing to publish send nothing anywhere.
+Reading [historical dates](chronos.md) sends nothing either.
 No other site is asked for anything until you allow it in the **Permissions**
 panel, at the top of the page, where you can also withdraw it. This is
 everything that can go, once you have:

@@ -585,6 +585,11 @@ without being asked for.
 The full mapping, for developers, is beside PLATO tools'
 [CSV and GeoJSON test files](https://github.com/pelagios/plato-tools/blob/main/test/fixtures/generic/README.md#the-mapping).
 
+**Dates in a source's own words**, such as "the eve of St Bartholomew, 12 Edward
+III", are kept as they are, but no tool can put them in order. Read the column
+first with {ref}`Chronos <chronos-table>`, which adds the earliest and
+latest day of each to your table.
+
 ## What is left out, and why
 
 Each of these is named in the report, with the row or feature where it
