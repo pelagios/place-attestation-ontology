@@ -48,10 +48,14 @@ locations, types, relations, connections and properties becomes one attestation.
    `source_id` and `date` on every row.
 4. **Write the date as your source gives it**, or `undated`. Then, if you can,
    put the earliest and latest years in `from` and `to`, with **at least four
-   digits**: `0921`, not `921`. Years BCE take a minus sign (`-0500` is
-   500 BCE, and there is no year 0), and deep time as many digits as it needs
-   (`-12000`). For a single year, put it in both. Leave `to` empty if
-   the end is unknown.
+   digits**: `0921`, not `921`. These follow the international standard
+   (ISO 8601). A year BCE is one less than its number, with a minus sign:
+   `-0499` is 500 BCE and `0000` is 1 BCE. Deep time has as many digits as it
+   needs (`-12000`). A day (`1215-06-22`) is in the Gregorian calendar, even
+   before 1582: convert a Julian day, and leave the source's own day in
+   `date`. If you know only the year or the month, write `1212` or `1215-06`,
+   not days. For a single year, put it in both. Leave `to` empty if
+   the end is unknown. [Dates](../linked-data.md#dates) explains more.
 5. **Some columns take a fixed word**, such as `Headword` or `ContainedIn`.
    Use it exactly as written, with the same capital letters. The workbook
    offers these as a drop-down; the [vocabularies](../vocabularies.md) page

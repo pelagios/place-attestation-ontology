@@ -11,7 +11,7 @@
     },
     "isoOrYear": {
       "type": "string",
-      "description": "A date or date and time in the form of ISO 8601, or a signed integer year of at least four digits (e.g. '-0500' for 500 BCE, '-12000' for 12,000 BCE); deep-time years have as many digits as they need. Years before the common era are historical, not ISO 8601's: '-0001' is 1 BCE, the next year is '0001', and there is no year 0 (ISO 8601 has one: its '0000' is 1 BCE and its '-0499' is 500 BCE). Convert them when exchanging dates with a format that follows ISO 8601, such as Linked Places Format or a typed xsd:gYear.",
+      "description": "A date as strict ISO 8601: a day ('1851-03-30'), a month ('1215-06'), a date and time, or a signed year of at least four digits ('0921'); deep-time years have as many digits as they need ('-12000'). Years are astronomical, with a year 0: '0000' is 1 BCE, '-0001' is 2 BCE and '-0499' is 500 BCE. Days are in the Gregorian calendar, carried back before 1582 (proleptic): a day the source gives in the Julian calendar is converted, so 15 June 1215 is '1215-06-22'. Put the source's own wording in sourceLabel: the ISO day alone cannot be turned back into the source's day without knowing which calendar the source used. A date known only to the year or the month is written as that ('1212', '1215-06'), not as days. Linked Places Format, EDTF, xsd:gYear and xsd:date count the same way, so a date passes to and from them unchanged.",
       "pattern": "^-?\\d{4,}(-\\d{2}(-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?Z?)?)?)?$"
     },
     "precision": {
@@ -519,7 +519,7 @@
         },
         "edtfString": {
           "type": "string",
-          "description": "Extended Date/Time Format representation. EDTF is part of ISO 8601, so its years before the common era are ISO 8601's, unlike those of the four bounds: 500 BCE is '-0499' here."
+          "description": "Extended Date/Time Format representation. EDTF is part of ISO 8601, so it counts as the four bounds do: 500 BCE is '-0499', and days are Gregorian, carried back before 1582."
         },
         "sourceLabel": {
           "type": "string",

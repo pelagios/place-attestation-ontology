@@ -491,7 +491,7 @@
           {
             "name": "from",
             "titles": "from",
-            "dc:description": "Earliest year or date the row can refer to, with at least four digits (0921, not 921; -12000 for 12,000 BCE) or YYYY-MM-DD. Optional; leave empty if you cannot say.",
+            "dc:description": "Earliest year or date the row can refer to, as ISO 8601 has it: a year of at least four digits (0921, not 921), or YYYY-MM or YYYY-MM-DD. A year before the common era is one less than its number (-0499 for 500 BCE, 0000 for 1 BCE), and a day is in the Gregorian calendar, carried back before 1582; the date as the source writes it goes in date. Optional; leave empty if you cannot say.",
             "skos:example": "1086",
             "aboutUrl": "#row-{_row}-time",
             "propertyUrl": "https://w3id.org/plato#start_earliest",
@@ -776,7 +776,7 @@
           {
             "name": "from",
             "titles": "from",
-            "dc:description": "Earliest year or date the row can refer to, with at least four digits (0921, not 921; -12000 for 12,000 BCE) or YYYY-MM-DD. Optional; leave empty if you cannot say.",
+            "dc:description": "Earliest year or date the row can refer to, as ISO 8601 has it: a year of at least four digits (0921, not 921), or YYYY-MM or YYYY-MM-DD. A year before the common era is one less than its number (-0499 for 500 BCE, 0000 for 1 BCE), and a day is in the Gregorian calendar, carried back before 1582; the date as the source writes it goes in date. Optional; leave empty if you cannot say.",
             "skos:example": "1086",
             "aboutUrl": "#row-{_row}-time",
             "propertyUrl": "https://w3id.org/plato#start_earliest",
@@ -1032,7 +1032,7 @@
           {
             "name": "from",
             "titles": "from",
-            "dc:description": "Earliest year or date the row can refer to, with at least four digits (0921, not 921; -12000 for 12,000 BCE) or YYYY-MM-DD. Optional; leave empty if you cannot say.",
+            "dc:description": "Earliest year or date the row can refer to, as ISO 8601 has it: a year of at least four digits (0921, not 921), or YYYY-MM or YYYY-MM-DD. A year before the common era is one less than its number (-0499 for 500 BCE, 0000 for 1 BCE), and a day is in the Gregorian calendar, carried back before 1582; the date as the source writes it goes in date. Optional; leave empty if you cannot say.",
             "skos:example": "1086",
             "aboutUrl": "#row-{_row}-time",
             "propertyUrl": "https://w3id.org/plato#start_earliest",
@@ -1304,7 +1304,7 @@
           {
             "name": "from",
             "titles": "from",
-            "dc:description": "Earliest year or date the row can refer to, with at least four digits (0921, not 921; -12000 for 12,000 BCE) or YYYY-MM-DD. Optional; leave empty if you cannot say.",
+            "dc:description": "Earliest year or date the row can refer to, as ISO 8601 has it: a year of at least four digits (0921, not 921), or YYYY-MM or YYYY-MM-DD. A year before the common era is one less than its number (-0499 for 500 BCE, 0000 for 1 BCE), and a day is in the Gregorian calendar, carried back before 1582; the date as the source writes it goes in date. Optional; leave empty if you cannot say.",
             "skos:example": "1086",
             "aboutUrl": "#row-{_row}-time",
             "propertyUrl": "https://w3id.org/plato#start_earliest",
@@ -1585,7 +1585,7 @@
           {
             "name": "from",
             "titles": "from",
-            "dc:description": "Earliest year or date the row can refer to, with at least four digits (0921, not 921; -12000 for 12,000 BCE) or YYYY-MM-DD. Optional; leave empty if you cannot say.",
+            "dc:description": "Earliest year or date the row can refer to, as ISO 8601 has it: a year of at least four digits (0921, not 921), or YYYY-MM or YYYY-MM-DD. A year before the common era is one less than its number (-0499 for 500 BCE, 0000 for 1 BCE), and a day is in the Gregorian calendar, carried back before 1582; the date as the source writes it goes in date. Optional; leave empty if you cannot say.",
             "skos:example": "1086",
             "aboutUrl": "#row-{_row}-time",
             "propertyUrl": "https://w3id.org/plato#start_earliest",
@@ -1840,7 +1840,7 @@
           {
             "name": "from",
             "titles": "from",
-            "dc:description": "Earliest year or date the row can refer to, with at least four digits (0921, not 921; -12000 for 12,000 BCE) or YYYY-MM-DD. Optional; leave empty if you cannot say.",
+            "dc:description": "Earliest year or date the row can refer to, as ISO 8601 has it: a year of at least four digits (0921, not 921), or YYYY-MM or YYYY-MM-DD. A year before the common era is one less than its number (-0499 for 500 BCE, 0000 for 1 BCE), and a day is in the Gregorian calendar, carried back before 1582; the date as the source writes it goes in date. Optional; leave empty if you cannot say.",
             "skos:example": "1086",
             "aboutUrl": "#row-{_row}-time",
             "propertyUrl": "https://w3id.org/plato#start_earliest",

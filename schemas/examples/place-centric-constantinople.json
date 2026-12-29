@@ -32,8 +32,8 @@
           ],
           "timespans": [
             {
-              "startEarliest": "-0440",
-              "endLatest": "-0420",
+              "startEarliest": "-0439",
+              "endLatest": "-0419",
               "startPrecision": "decade",
               "endPrecision": "decade"
             }
@@ -50,7 +50,7 @@
           ],
           "certainty": 1.0,
           "certaintyNote": "The source names the city: Megabazus was 'at Byzantion' (ἐν Βυζαντίῳ). It gives no location, so no geometry is attested.",
-          "notes": "The timespan is when this source witnesses the name Byzantion in use. A source witnesses only its own time, so that is the source's date, not the whole span in which the name was used. The Histories are usually dated about 440 BC; nothing in them can be dated with certainty after 430 BC, and Herodotus is thought to have died about 425 BC. The bounds are set wide enough to cover both.",
+          "notes": "The timespan is when this source witnesses the name Byzantion in use. A source witnesses only its own time, so that is the source's date, not the whole span in which the name was used. The Histories are usually dated about 440 BC; nothing in them can be dated with certainty after 430 BC, and Herodotus is thought to have died about 425 BC. The bounds are set wide enough to cover both, and are written as ISO 8601 counts years, with a year 0: -0439 is 440 BC and -0419 is 420 BC.",
           "created": "2026-02-15T10:00:00Z"
         },
         {

@@ -85,7 +85,7 @@
           "@id": "https://www.trismegistos.org/place/2105#window",
           "timespans": [
             {
-              "startEarliest": "-0144",
+              "startEarliest": "-0143",
               "endLatest": "0099",
               "sourceLabel": "BC 144 - AD 99"
             }
@@ -435,7 +435,7 @@
           "@id": "https://www.trismegistos.org/place/70#window",
           "timespans": [
             {
-              "startEarliest": "-0236",
+              "startEarliest": "-0235",
               "endLatest": "0075",
               "sourceLabel": "BC 236 - AD 75"
             }

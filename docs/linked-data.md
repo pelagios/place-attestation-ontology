@@ -131,33 +131,89 @@ values, not their types: `1`, `1.0` and `1.0E0` are the same certainty.
 PLATO tools writes a whole number as `xsd:integer` and any other as
 `xsd:double`, as JSON-LD does.
 
-## Years before the common era
+## Dates
 
-PLATO writes years as historians do. `-0500` is 500 BCE, `-0001` is 1 BCE, and
-the year after it is `0001`: there is no year 0.
+PLATO writes dates as the international standard for dates, ISO 8601, has
+them, and follows it strictly. A date is a year (`1212`), a month (`1215-06`)
+or a day (`1215-06-22`). The standard settles two things that a date does not
+show on its face.
 
-ISO 8601, the international standard for dates, counts differently. It has a
-year 0, which is 1 BCE, so every earlier year is one less than the historian's:
+### Years before the common era
 
-| The year | In PLATO | In ISO 8601 |
-|---|---|---|
-| 500 BCE | `-0500` | `-0499` |
-| 2 BCE | `-0002` | `-0001` |
-| 1 BCE | `-0001` | `0000` |
-| 1 CE | `0001` | `0001` |
+The standard has a year 0. It is the year historians call 1 BCE. So every year
+before the common era is one less than the historian's number:
 
-This matters when dates pass between PLATO and something that follows ISO 8601:
-Linked Places Format, and dates in RDF that carry a type (`xsd:gYear`,
-`xsd:date`, `xsd:dateTime`). A date copied across unchanged is a year out. So
-500 BCE in RDF is either the plain text `"-0500"`, which is PLATO's own, or
-`"-0499"^^xsd:gYear`, whose type says that it follows the standard. PLATO tools
-converts in both directions; a program of your own must do the same.
+| The year | Written |
+|---|---|
+| 500 BCE | `-0499` |
+| 2 BCE | `-0001` |
+| 1 BCE | `0000` |
+| 1 CE | `0001` |
 
-Two more rules. A year of `-100000` or earlier is a round figure ("575 million
-years ago"), so it is never changed. And a date in the year 0 is a mistake in
-PLATO data: PLATO tools' check warns of it, because it usually means that the
-dates were written as ISO 8601 has them, and that every one before the common
-era needs one more.
+To write a year BCE, take one from its number and put a minus sign in front.
+500 BCE is `-0499`. This is awkward for a reader, but it makes sums work: from
+`-0001` to `0001` is two years, as it should be.
+
+### Days before 1582
+
+A day is in the Gregorian calendar, the one in use now. That holds even for
+days before the Gregorian calendar began in 1582, and for countries that kept
+the older Julian calendar long after (England until 1752, Russia until 1918).
+The Gregorian calendar is simply counted backwards. Its name for this is the
+*proleptic* Gregorian calendar.
+
+So a day that your source gives in the Julian calendar must be converted. The
+difference grows over time:
+
+| The source's day (Julian) | Written |
+|---|---|
+| 14 October 1066 | `1066-10-20` |
+| 15 June 1215 | `1215-06-22` |
+| 29 May 1453 | `1453-06-07` |
+| 30 January 1649 | `1649-02-09` |
+
+One rule covers every source, so days from Rome, London and Moscow can be put
+in one order. Where a source begins its year on 25 March, as English sources
+did until 1752, give the year that began on 1 January: the execution of
+Charles I, 30 January 1648 to those who saw it, is in 1649.
+
+### Keep the source's own words
+
+Always put the date as the source writes it in `sourceLabel` (the `date`
+column of the spreadsheets): "the 15th of June", "500 BC", "29 May 1453".
+This matters more than it seems. The stored day cannot be turned back into
+the source's day unless you know which calendar the source used, and nothing
+in the date says. The source's words are the date to quote. The stored date
+is for sorting and comparing.
+
+### A year or a month alone
+
+If you know only the year or the month, write only that: `1212` or `1215-06`.
+Do not turn it into a first and last day. No calendar conversion applies to a
+year or a month alone, and a run of days would claim more than the source
+says.
+
+### In linked data
+
+Linked Places Format, EDTF, and dates in RDF that carry a type (`xsd:gYear`,
+`xsd:date`, `xsd:dateTime`) all count as ISO 8601 does. So a PLATO date
+passes to and from them unchanged: 500 BCE is the plain text `"-0499"` or
+`"-0499"^^xsd:gYear`. A program of your own need not convert anything.
+
+### Data written before this rule
+
+Until 29 December 2026 PLATO described years before the common era as
+historians write them: `-0500` for 500 BCE, with no year 0. It did not say
+which calendar a day was in. If you have data from before then:
+
+- add one to each year before the common era (`-0500` becomes `-0499`, and
+  `-0001` becomes `0000`);
+- convert each Julian day to its Gregorian day, and keep the source's wording
+  in `sourceLabel`.
+
+Nothing in a file says how it was written, so no program can do this for you
+safely. Years of the common era, and dates given only to the year or month,
+need no change.
 
 ## Text
 

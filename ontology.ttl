@@ -2146,28 +2146,41 @@ plato:start_earliest
     rdfs:comment """
         The earliest possible start date for this timespan. Together with
         start_latest, defines the uncertainty range for when the interval began.
-        Write a date in the form of ISO 8601 (e.g., '1453-05-29') or a year of at least four
-        digits ('0921', '-12000') for year-level precision; deep-time years
+        Write a date as strict ISO 8601: a day ('1851-03-30'), a month ('1215-06') or a year of
+        at least four digits ('0921', '-12000'); deep-time years
         have as many digits as they need. May be null for unknown or deliberately
         open-beginning intervals.
 
-        Years before the common era are historical, as historians write them, and not those of
-        ISO 8601: '-0500' is 500 BCE, '-0001' is 1 BCE, the year after it is '0001', and there
-        is no year 0. ISO 8601 and XSD 1.1 count astronomically, with a year 0 ('0000' is 1 BCE
-        and '-0499' is 500 BCE), so a year before the common era is converted wherever it passes
-        to or from a format that follows them, Linked Places Format among them. A year of -100000
-        or earlier is a round figure and is the same in both.
+        Strict ISO 8601 fixes two things that a date alone does not show, so that dates from any
+        source can be put in one order, and pass unchanged to and from Linked Places Format, EDTF,
+        xsd:gYear and xsd:date, which count the same way.
+
+        First, years are astronomical, with a year 0: '0000' is 1 BCE, '-0001' is 2 BCE and
+        '-0499' is 500 BCE, one less than the number a historian writes.
+
+        Secondly, days are in the Gregorian calendar, carried back before its introduction in
+        1582 (the proleptic Gregorian calendar). A day that a source gives in the Julian calendar
+        is converted: the fall of Constantinople, 29 May 1453 to those who saw it, is
+        '1453-06-07', and the sealing of Magna Carta, 15 June 1215, is '1215-06-22'.
+
+        The source's own wording ('29 May 1453', 'the 15th of June', '500 BC') belongs in
+        plato:source_label on the same timespan. It is not a courtesy: the ISO day alone cannot
+        be turned back into the source's day without knowing which calendar the source used, and
+        nothing in the date says. A date known only to the year or the month is written as that
+        year or month ('1212', '1215-06'), and is not turned into a range of days.
 
         The range is rdfs:Literal rather than a single datatype, because one
-        property carries values of three shapes. A plain string is conformant,
-        and is in the historical years above;
+        property carries values of three shapes. A plain string is conformant;
         a producer that can type by shape should emit xsd:gYear for a year,
         xsd:date for a day and xsd:dateTime otherwise, so that a store can
-        index and compare the bounds. A typed literal means what its datatype
-        says, so its year is astronomical: 500 BCE is the plain string '-0500'
-        or "-0499"^^xsd:gYear. All of this applies equally to start_latest,
+        index and compare the bounds. The value is the same either way: 500 BCE is
+        the plain string '-0499' or "-0499"^^xsd:gYear. All of this applies equally to start_latest,
         end_earliest and end_latest, and to the dcat:startDate and dcat:endDate of the period
         a Gazetteer covers (dcterms:temporal).
+
+        Until 29 December 2026 these comments said that years before the common era were
+        historical ('-0500' for 500 BCE, with no year 0), and said nothing of the calendar. Data
+        written then may be a year out before the common era, and may hold Julian days.
     """@en ;
     rdfs:domain plato:Timespan ;
     rdfs:range rdfs:Literal .
@@ -2325,9 +2338,10 @@ plato:edtf_string
         Extended Date/Time Format (EDTF) representation of this timespan.
         Provides standardized string encoding for interchange with systems
         using EDTF. Optional but recommended for interoperability with library
-        and archival systems. Example: '1453-05-29/1453-05-29' or '1450~/1453~'
-        for approximate dates. EDTF is part of ISO 8601, so its years before the common era are
-        astronomical, unlike those of the bounds: 500 BCE is '-0499' here.
+        and archival systems. Example: '1453-06-07/1453-06-07' or '1450~/1453~'
+        for approximate dates. EDTF is part of ISO 8601, so it counts as the bounds do: years
+        before the common era are astronomical (500 BCE is '-0499'), and days are Gregorian,
+        carried back before 1582.
     """@en ;
     rdfs:domain plato:Timespan ;
     rdfs:range xsd:string .

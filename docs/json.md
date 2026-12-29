@@ -84,9 +84,14 @@ URLs.
 
 ## Keys and terms
 
-Years have at least four digits, and one before the common era has a minus
-sign: `-0500` is 500 BCE. There is no year 0, which is not how ISO 8601 counts
-(see [Years before the common era](linked-data.md#years-before-the-common-era)).
+Dates follow the international standard, ISO 8601, strictly. Years have at
+least four digits. A year before the common era is one less than its number,
+with a minus sign: `-0499` is 500 BCE, and `0000` is 1 BCE. A day is in the
+Gregorian calendar, even before 1582, so a day your source gives in the
+Julian calendar is converted. Put the date as the source writes it in
+`sourceLabel`. A date known only to the year or the month is written `1212`
+or `1215-06`, not as days
+(see [Dates](linked-data.md#dates)).
 
 JSON keys are camelCase (`startEarliest`, `formStatus`); the ontology's
 properties are snake_case (`start_earliest`, `form_status`). The context maps

@@ -42,6 +42,8 @@ EOF
 
 Two traps: the profiles declare `gazetteer.contributor` as a string (a name or URI), not a contributor object; and years in `isoOrYear` fields must be four digits (`0921`, not `921`).
 
+Dates are strict ISO 8601 (decided 29 December 2026): years are astronomical (`0000` is 1 BCE, `-0499` is 500 BCE) and days are Gregorian, carried back before 1582. Every example must follow: convert a source's Julian day with `python3 scripts/gregorian_days.py 1215-06-15` (it tests itself with `--test`), keep the source's wording in `sourceLabel`, and leave a date known only to the year or month as `1212` or `1215-06`.
+
 The spreadsheet tables obey one design rule, forced by CSVW: a non-empty cell yields at most one triple, a virtual column always yields its triple (even when every cell it refers to is empty), and one CSV cannot be read by two table descriptions (rdf-tabular silently ignores the second). So every node a row creates must always exist: each attestation sheet has a required main item and a required `date` (text, 'undated' allowed), and only literals and IRI leaves are optional. A new optional nested node in a row would produce dangling links; give it its own sheet instead. Vocabulary columns take the local name of a declared concept (`Headword`), or its suffix where the template adds a prefix (`Inferred` → `plato:AttributionInferred`); the allowed values are generated from the ontology's schemes, so adding a concept there means regenerating the column's `format` regex.
 
 Check the tables with the reference implementation, rdf-tabular, in a local Docker image (the Ubuntu Ruby lacks the headers its native gems need, so `gem install --user-install` fails):
