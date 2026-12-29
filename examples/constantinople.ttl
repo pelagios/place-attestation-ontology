@@ -105,8 +105,8 @@ whgx:geometry\/geonames-point
 
 whgx:timespan\/herodotus-histories
     a plato:Timespan ;
-    plato:start_earliest "-0440" ;
-    plato:end_latest "-0420" ;
+    plato:start_earliest "-0439" ;
+    plato:end_latest "-0419" ;
     plato:start_precision "decade" ;
     plato:end_precision "decade" .
 
@@ -190,7 +190,7 @@ whgx:attestation\/byzantion-herodotus
     plato:contributed_by whgx:contributor\/historian ;
     plato:certainty 1.0 ;
     plato:certainty_note "The source names the city: Megabazus was 'at Byzantion' (ἐν Βυζαντίῳ). It gives no location, so no geometry is attested." ;
-    plato:notes "The timespan is when this source witnesses the name Byzantion in use. A source witnesses only its own time, so that is the source's date, not the whole span in which the name was used. The Histories are usually dated about 440 BC; nothing in them can be dated with certainty after 430 BC, and Herodotus is thought to have died about 425 BC. The bounds are set wide enough to cover both." ;
+    plato:notes "The timespan is when this source witnesses the name Byzantion in use. A source witnesses only its own time, so that is the source's date, not the whole span in which the name was used. The Histories are usually dated about 440 BC; nothing in them can be dated with certainty after 430 BC, and Herodotus is thought to have died about 425 BC. The bounds are set wide enough to cover both, and are written as ISO 8601 counts years, with a year 0: -0439 is 440 BC and -0419 is 420 BC." ;
     plato:created "2026-02-15T10:00:00Z"^^xsd:dateTime .
 
 
