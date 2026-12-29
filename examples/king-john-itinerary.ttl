@@ -29,7 +29,12 @@
 #   four days of July he passed at Marlborough ... it is unquestionable that
 #   the King did not then visit the Isle of Wight"
 #
-# The dates are Julian, as the rolls give them.
+# The dates in Hardy's words are Julian, as the rolls give them, and each
+# plato:source_label keeps them so. The bounds are strict ISO 8601, whose days
+# are Gregorian, carried back before 1582: in 1215 that is seven days later,
+# so "the 15th" of June, the day of Magna Carta, is "1215-06-22"
+# (scripts/gregorian_days.py). A date known only to the month or the year
+# would stay as it is: "1215-06", "1215".
 #
 # This demonstrates:
 #   1. An itinerary as a SpatialEntity typed plato:TypeItinerary, its stops
@@ -92,8 +97,8 @@ whgx:king-john\/attestation\/windsor-1
     plato:sequence 1 ;
     plato:attests_timespan [ a plato:Timespan ;
         plato:source_label "from the 1st to the 3d of June 1215" ;
-        plato:start_earliest "1215-06-01" ;
-        plato:end_latest "1215-06-03" ] ;
+        plato:start_earliest "1215-06-08" ;
+        plato:end_latest "1215-06-10" ] ;
     plato:has_citation whgx:king-john\/citation\/p108 .
 
 whgx:king-john\/attestation\/windsor-8
@@ -104,8 +109,8 @@ whgx:king-john\/attestation\/windsor-8
     plato:sequence 8 ;
     plato:attests_timespan [ a plato:Timespan ;
         plato:source_label "until the 18th of June" ;
-        plato:start_earliest "1215-06-15" ;
-        plato:end_latest "1215-06-18" ] ;
+        plato:start_earliest "1215-06-22" ;
+        plato:end_latest "1215-06-25" ] ;
     plato:has_citation whgx:king-john\/citation\/p108 .
 
 whgx:king-john\/citation\/p108
@@ -129,8 +134,8 @@ whgx:king-john\/attestation\/runnymede-7
     plato:sequence 7 ;
     plato:attests_timespan [ a plato:Timespan ;
         plato:source_label "the 15th" ;
-        plato:start_earliest "1215-06-15" ;
-        plato:end_latest "1215-06-15" ] ;
+        plato:start_earliest "1215-06-22" ;
+        plato:end_latest "1215-06-22" ] ;
     plato:has_citation whgx:king-john\/citation\/p108 .
 
 # No plato:sequence: "every day both at Windsor and at Runnemead" puts neither
@@ -142,8 +147,8 @@ whgx:king-john\/attestation\/runnymede-daily
     plato:has_relation_type plato:MemberOf ;
     plato:attests_timespan [ a plato:Timespan ;
         plato:source_label "from which time until the 23d" ;
-        plato:start_earliest "1215-06-18" ;
-        plato:end_latest "1215-06-23" ] ;
+        plato:start_earliest "1215-06-25" ;
+        plato:end_latest "1215-06-30" ] ;
     plato:has_citation whgx:king-john\/citation\/p108 .
 
 
@@ -161,8 +166,8 @@ whgx:king-john\/attestation\/marlborough-12
     plato:sequence 12 ;
     plato:attests_timespan [ a plato:Timespan ;
         plato:source_label "the first four days of July" ;
-        plato:start_earliest "1215-07-01" ;
-        plato:end_latest "1215-07-04" ;
+        plato:start_earliest "1215-07-08" ;
+        plato:end_latest "1215-07-11" ;
         plato:duration "P4D"^^xsd:duration ] ;
     plato:has_citation [ a plato:Citation ;
         plato:cites whgx:king-john\/source\/hardy-1835 ;
@@ -189,8 +194,8 @@ whgx:king-john\/attestation\/isle-of-wight-denied
     plato:negated true ;
     plato:attests_timespan [ a plato:Timespan ;
         plato:source_label "then" ;
-        plato:start_earliest "1215-06-15" ;
-        plato:end_latest "1215-07-17" ] ;
+        plato:start_earliest "1215-06-22" ;
+        plato:end_latest "1215-07-24" ] ;
     plato:notes "\"it is unquestionable that the King did not then visit the Isle of Wight\"" ;
     plato:has_citation [ a plato:Citation ;
         plato:cites whgx:king-john\/source\/hardy-1835 ;

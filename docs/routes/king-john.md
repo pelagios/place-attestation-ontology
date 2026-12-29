@@ -31,6 +31,24 @@ The account goes on through Odiham and Winchester to Marlborough, round
 Wiltshire and into Dorset, and back by Newbury and Abingdon to Oxford on
 17 July. The dates are in the Julian calendar, as the rolls give them.
 
+## Julian days, written as Gregorian
+
+England used the Julian calendar until 1752. PLATO stores every day in the
+Gregorian calendar, the one we use now, counted back before it began in 1582.
+That is what the international standard for dates (ISO 8601) requires, and it
+means that dates from different countries and centuries can be put in one
+order.
+
+In 1215 the two calendars were seven days apart. So the day Hardy calls the
+15th of June, when the charter was sealed, is stored as `1215-06-22`. Nothing
+is lost: the `date` column keeps Hardy's own words ("the 15th"), and that is
+the date to quote. The stored day is for sorting and comparing. It cannot be
+turned back into the source's day unless you know which calendar the source
+used, so always keep the source's wording beside it.
+
+Only days are converted. A date known to the month or the year stays as the
+source has it: `1215-06` or `1215`, never a run of days.
+
 ## The sources
 
 ```{include} ../_generated/examples/king-john/sources.md
@@ -58,19 +76,20 @@ Each row makes one stop a member of the journey. Read down the `sequence`
 column and the journey unfolds:
 
 - **The date as Hardy writes it** goes in `date`: "until the 8th", "the first
-  four days of July", "the following day". The actual days go in `from` and
-  `to`. Where Hardy gives no date for a stop he passed through (Odiham on the
+  four days of July", "the following day". The days go in `from` and
+  `to`, as Gregorian days, seven days later than Hardy's (see above). Where Hardy gives no date for a stop he passed through (Odiham on the
   way to Winchester, for instance), `date` says `undated`, and `from` and `to`
   are the dates of the stops either side, which is as close as the source
   allows; the notes say so.
 - **Windsor appears four times**, at positions 1, 6, 8 and 9, each with its
   own stay. A place visited twice is two members, not one.
-- **Runnymede appears twice.** On 15 June it is stop 7. From the 18th to the
-  23rd the King was "every day both at Windsor and at Runnemead", so that row
+- **Runnymede appears twice.** On 15 June (stored as `1215-06-22`) it is
+  stop 7. From the 18th to the 23rd the King was "every day both at Windsor and at Runnemead", so that row
   has no `sequence`: the source puts neither before the other, and the dates
   say when.
 - **Marlborough** gives a length as well as dates: "the first four days of
-  July" is `from` 1 July, `to` 4 July, and `duration` `P4D` (four days).
+  July" is `from` `1215-07-08`, `to` `1215-07-11` (Hardy's 1 and 4 July), and
+  `duration` `P4D` (four days).
   Where a source gives only a length ("he stayed six weeks"), `duration` can
   stand alone.
 - **Oxford**, the last stop, has only a `from`: Hardy gives the day the King

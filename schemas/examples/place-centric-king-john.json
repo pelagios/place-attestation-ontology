@@ -4,7 +4,7 @@
   "gazetteer": {
     "@id": "https://whgazetteer.org/example/king-john/",
     "title": "King John's itinerary, June and July 1215",
-    "description": "King John's movements from 1 June to 17 July 1215, as T. D. Hardy traced them (1835): a worked example of PLATO's itinerary pattern. Locations and identities from Wikidata.",
+    "description": "King John's movements from 1 June to 17 July 1215, as T. D. Hardy traced them (1835): a worked example of PLATO's itinerary pattern. Hardy's days are Julian, and each stop keeps them in his own words; the dates stored are Gregorian, carried back, which in 1215 is seven days later (1 June is 1215-06-08). Locations and identities from Wikidata.",
     "creator": [
       {
         "@id": "https://orcid.org/0000-0003-3060-0181"
@@ -21,8 +21,8 @@
       "http://www.wikidata.org/entity/Q21"
     ],
     "temporal": {
-      "startDate": "1215-06-01",
-      "endDate": "1215-07-17"
+      "startDate": "1215-06-08",
+      "endDate": "1215-07-24"
     },
     "uriSpace": "https://whgazetteer.org/example/king-john/"
   },
@@ -36,8 +36,8 @@
           "timespans": [
             {
               "sourceLabel": "1215",
-              "startEarliest": "1215-06-01",
-              "endLatest": "1215-07-17"
+              "startEarliest": "1215-06-08",
+              "endLatest": "1215-07-24"
             }
           ],
           "citations": [
@@ -134,8 +134,8 @@
           "timespans": [
             {
               "sourceLabel": "from the 1st to the 3d of June 1215",
-              "startEarliest": "1215-06-01",
-              "endLatest": "1215-06-03"
+              "startEarliest": "1215-06-08",
+              "endLatest": "1215-06-10"
             }
           ],
           "citations": [
@@ -157,8 +157,8 @@
           "timespans": [
             {
               "sourceLabel": "until the 15th",
-              "startEarliest": "1215-06-09",
-              "endLatest": "1215-06-15"
+              "startEarliest": "1215-06-16",
+              "endLatest": "1215-06-22"
             }
           ],
           "citations": [
@@ -181,8 +181,8 @@
           "timespans": [
             {
               "sourceLabel": "until the 18th of June",
-              "startEarliest": "1215-06-15",
-              "endLatest": "1215-06-18"
+              "startEarliest": "1215-06-22",
+              "endLatest": "1215-06-25"
             }
           ],
           "citations": [
@@ -205,8 +205,8 @@
           "timespans": [
             {
               "sourceLabel": "did not finally leave Windsor and its vicinity before the 26th",
-              "startEarliest": "1215-06-18",
-              "endLatest": "1215-06-26"
+              "startEarliest": "1215-06-25",
+              "endLatest": "1215-07-03"
             }
           ],
           "citations": [
@@ -281,8 +281,8 @@
           "timespans": [
             {
               "sourceLabel": "undated",
-              "startEarliest": "1215-06-03",
-              "endLatest": "1215-06-08"
+              "startEarliest": "1215-06-10",
+              "endLatest": "1215-06-15"
             }
           ],
           "citations": [
@@ -305,8 +305,8 @@
           "timespans": [
             {
               "sourceLabel": "the 9th",
-              "startEarliest": "1215-06-09",
-              "endLatest": "1215-06-09"
+              "startEarliest": "1215-06-16",
+              "endLatest": "1215-06-16"
             }
           ],
           "citations": [
@@ -329,8 +329,8 @@
           "timespans": [
             {
               "sourceLabel": "undated",
-              "startEarliest": "1215-06-26",
-              "endLatest": "1215-06-30"
+              "startEarliest": "1215-07-03",
+              "endLatest": "1215-07-07"
             }
           ],
           "citations": [
@@ -405,8 +405,8 @@
           "timespans": [
             {
               "sourceLabel": "until the 8th",
-              "startEarliest": "1215-06-03",
-              "endLatest": "1215-06-08"
+              "startEarliest": "1215-06-10",
+              "endLatest": "1215-06-15"
             }
           ],
           "citations": [
@@ -429,8 +429,8 @@
           "timespans": [
             {
               "sourceLabel": "until the end of June",
-              "startEarliest": "1215-06-26",
-              "endLatest": "1215-06-30"
+              "startEarliest": "1215-07-03",
+              "endLatest": "1215-07-07"
             }
           ],
           "citations": [
@@ -475,8 +475,8 @@
           "timespans": [
             {
               "sourceLabel": "undated",
-              "startEarliest": "1215-06-08",
-              "endLatest": "1215-06-09"
+              "startEarliest": "1215-06-15",
+              "endLatest": "1215-06-16"
             }
           ],
           "citations": [
@@ -564,8 +564,8 @@
           "timespans": [
             {
               "sourceLabel": "the 15th",
-              "startEarliest": "1215-06-15",
-              "endLatest": "1215-06-15"
+              "startEarliest": "1215-06-22",
+              "endLatest": "1215-06-22"
             }
           ],
           "citations": [
@@ -588,8 +588,8 @@
           "timespans": [
             {
               "sourceLabel": "from which time until the 23d",
-              "startEarliest": "1215-06-18",
-              "endLatest": "1215-06-23"
+              "startEarliest": "1215-06-25",
+              "endLatest": "1215-06-30"
             }
           ],
           "citations": [
@@ -663,8 +663,8 @@
           "timespans": [
             {
               "sourceLabel": "the first four days of July",
-              "startEarliest": "1215-07-01",
-              "endLatest": "1215-07-04",
+              "startEarliest": "1215-07-08",
+              "endLatest": "1215-07-11",
               "duration": "P4D"
             }
           ],
@@ -688,8 +688,8 @@
           "timespans": [
             {
               "sourceLabel": "the following day",
-              "startEarliest": "1215-07-08",
-              "endLatest": "1215-07-08"
+              "startEarliest": "1215-07-15",
+              "endLatest": "1215-07-15"
             }
           ],
           "citations": [
@@ -764,8 +764,8 @@
           "timespans": [
             {
               "sourceLabel": "undated",
-              "startEarliest": "1215-07-04",
-              "endLatest": "1215-07-07"
+              "startEarliest": "1215-07-11",
+              "endLatest": "1215-07-14"
             }
           ],
           "citations": [
@@ -840,8 +840,8 @@
           "timespans": [
             {
               "sourceLabel": "undated",
-              "startEarliest": "1215-07-04",
-              "endLatest": "1215-07-07"
+              "startEarliest": "1215-07-11",
+              "endLatest": "1215-07-14"
             }
           ],
           "citations": [
@@ -916,8 +916,8 @@
           "timespans": [
             {
               "sourceLabel": "undated",
-              "startEarliest": "1215-07-04",
-              "endLatest": "1215-07-07"
+              "startEarliest": "1215-07-11",
+              "endLatest": "1215-07-14"
             }
           ],
           "citations": [
@@ -992,8 +992,8 @@
           "timespans": [
             {
               "sourceLabel": "the 7th",
-              "startEarliest": "1215-07-07",
-              "endLatest": "1215-07-07"
+              "startEarliest": "1215-07-14",
+              "endLatest": "1215-07-14"
             }
           ],
           "citations": [
@@ -1068,8 +1068,8 @@
           "timespans": [
             {
               "sourceLabel": "undated",
-              "startEarliest": "1215-07-08",
-              "endLatest": "1215-07-15"
+              "startEarliest": "1215-07-15",
+              "endLatest": "1215-07-22"
             }
           ],
           "citations": [
@@ -1144,8 +1144,8 @@
           "timespans": [
             {
               "sourceLabel": "undated",
-              "startEarliest": "1215-07-08",
-              "endLatest": "1215-07-15"
+              "startEarliest": "1215-07-15",
+              "endLatest": "1215-07-22"
             }
           ],
           "citations": [
@@ -1168,8 +1168,8 @@
           "timespans": [
             {
               "sourceLabel": "the 15th of July",
-              "startEarliest": "1215-07-15",
-              "endLatest": "1215-07-15"
+              "startEarliest": "1215-07-22",
+              "endLatest": "1215-07-22"
             }
           ],
           "citations": [
@@ -1269,8 +1269,8 @@
           "timespans": [
             {
               "sourceLabel": "undated",
-              "startEarliest": "1215-07-08",
-              "endLatest": "1215-07-15"
+              "startEarliest": "1215-07-15",
+              "endLatest": "1215-07-22"
             }
           ],
           "citations": [
@@ -1345,8 +1345,8 @@
           "timespans": [
             {
               "sourceLabel": "undated",
-              "startEarliest": "1215-07-15",
-              "endLatest": "1215-07-17"
+              "startEarliest": "1215-07-22",
+              "endLatest": "1215-07-24"
             }
           ],
           "citations": [
@@ -1421,8 +1421,8 @@
           "timespans": [
             {
               "sourceLabel": "undated",
-              "startEarliest": "1215-07-15",
-              "endLatest": "1215-07-17"
+              "startEarliest": "1215-07-22",
+              "endLatest": "1215-07-24"
             }
           ],
           "citations": [
@@ -1497,8 +1497,8 @@
           "timespans": [
             {
               "sourceLabel": "undated",
-              "startEarliest": "1215-07-15",
-              "endLatest": "1215-07-17"
+              "startEarliest": "1215-07-22",
+              "endLatest": "1215-07-24"
             }
           ],
           "citations": [
@@ -1573,7 +1573,7 @@
           "timespans": [
             {
               "sourceLabel": "the 17th of that month",
-              "startEarliest": "1215-07-17"
+              "startEarliest": "1215-07-24"
             }
           ],
           "citations": [
@@ -1648,8 +1648,8 @@
           "timespans": [
             {
               "sourceLabel": "then",
-              "startEarliest": "1215-06-15",
-              "endLatest": "1215-07-17"
+              "startEarliest": "1215-06-22",
+              "endLatest": "1215-07-24"
             }
           ],
           "citations": [
