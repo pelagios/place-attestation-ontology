@@ -13,27 +13,47 @@ were made under the earlier policy.
 
 ## Unreleased
 
-### Years before the common era
+### Dates are strict ISO 8601
 
-- PLATO's years are now said, everywhere, to be historical: `-0500` is 500 BCE,
-  `-0001` is 1 BCE, and there is no year 0 (pelagios/plato-tools#43). The JSON
-  Schema had given `-0500` as 500 BCE and called the value ISO 8601, in which it
-  is 501 BCE, and the ontology recommended `xsd:gYear`, which counts as ISO 8601
-  does. The ontology (`plato:start_earliest`), the schema's `isoOrYear`, the
-  context's note on untyped bounds and the guide now say that a plain string has PLATO's
-  years, that a typed literal has its datatype's (500 BCE is
-  `"-0499"^^xsd:gYear`), and that a date is converted when it passes to or from
-  a format that follows ISO 8601, Linked Places Format among them. Years of
-  `-100000` and earlier are round figures, and are not converted. The same holds
-  of a gazetteer's `temporal` (`dcat:startDate`, `dcat:endDate`); an
-  `edtfString` is EDTF, so its years are ISO 8601's.
-- This is a change of wording: no pattern, term or key changes, and a document
-  that validated before still does. Data whose years BCE were written as ISO
-  8601 has them were always a year out against the schema's example, and should
-  be corrected. A typed literal written from `-0500` unchanged should be
-  written again.
-- The guide has a section, *Years before the common era*, on its linked data
-  page.
+Decided 29 December 2026. It has two parts, and both are a change for existing
+data.
+
+- **Years are astronomical.** There is a year 0: `0000` is 1 BCE, `-0001` is
+  2 BCE and `-0499` is 500 BCE. Up to 0.9.0-alpha.3 the JSON Schema gave
+  `-0500` as 500 BCE while calling the value ISO 8601, in which it is 501 BCE
+  (pelagios/plato-tools#43). On 22 December 2026 the unreleased text settled
+  that the other way, as historical years with no year 0, converted on the
+  way to and from ISO 8601 formats. That decision is reversed, and was never
+  released: PLATO now counts as ISO 8601, EDTF, `xsd:gYear` and Linked Places
+  Format do, and a date passes between them unchanged.
+- **Days are in the Gregorian calendar, carried back before 1582** (the
+  proleptic Gregorian calendar). PLATO had said nothing about the calendar. A
+  day that a source gives in the Julian calendar is converted: 15 June 1215
+  is `1215-06-22`.
+- **The source's own wording goes in `sourceLabel`** (`plato:source_label`;
+  the `date` column of the tables). The ISO day alone cannot be turned back
+  into the source's day without knowing which calendar the source used.
+- **A date known only to the year or the month** is written `1212` or
+  `1215-06`, and is not turned into days.
+- The ontology (`plato:start_earliest`, which speaks for the other bounds and
+  for a gazetteer's `dcat:startDate` and `endDate`; `plato:edtf_string`), the
+  schema's `isoOrYear` and `edtfString`, the context's note on typing bounds,
+  the tables' `from` columns and the guide say so. The guide's linked data
+  page has a section, *Dates*.
+- No pattern, term or key changes, and a document that validated before still
+  does. **But existing data may now mean something else.** Add one to each
+  year before the common era written the older way (`-0500` becomes `-0499`,
+  `-0001` becomes `0000`), and convert Julian days. Nothing in a file says how
+  it was written, so this cannot be done safely by a program.
+- Examples. King John's itinerary (`examples/king-john-itinerary.ttl`,
+  `schemas/examples/place-centric-king-john.json`,
+  `schemas/tables/examples/king-john/`) had Hardy's Julian days: each is now
+  the Gregorian day, seven days later in 1215, with Hardy's wording kept in
+  the labels as before. The Constantinople example's date for Herodotus, about
+  440 to 420 BC, is `-0439` to `-0419` (it was `-0440` to `-0420`), and the
+  Trismegistos example's "BC 144 - AD 99" and "BC 236 - AD 75" begin at
+  `-0143` and `-0235`. `scripts/gregorian_days.py` converts a Julian day, and
+  tests itself (`--test`).
 
 ## 0.9.0-alpha.3
 

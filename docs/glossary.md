@@ -49,8 +49,11 @@ Date, from, to
 : *Date* is the date as the source gives it, or "undated", kept in the
   source's own words. *From* and *to* are
   the earliest and latest years or days it can mean, written with at least four-digit
-  years. A year BCE has a minus sign: `-0500` is 500 BCE
-  (see [Years before the common era](linked-data.md#years-before-the-common-era)).
+  years, as the international standard for dates (ISO 8601) has them. A year
+  BCE is one less than its number, with a minus sign: `-0499` is 500 BCE, and
+  `0000` is 1 BCE. A day is in the Gregorian calendar, even before 1582: the
+  source's own day stays in *date*
+  (see [Dates](linked-data.md#dates)).
 
 (denial)=
 Denial

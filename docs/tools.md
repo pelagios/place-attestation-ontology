@@ -243,11 +243,20 @@ So a file in the tables or in Linked Places Format shows the dataset as it
 stands now. It never shows a withdrawn statement as current, a denied market
 as a market, or one figure from a table as a fact about the whole place.
 
-**Years before the common era keep their meaning.** PLATO writes 500 BCE as
-`-0500`; Linked Places Format, and dates with a type in linked data, write it
-as `-0499`. The tools convert in both directions, so the year you gave is the
-year the file says (see
-[Years before the common era](linked-data.md#years-before-the-common-era)).
+**Dates are the same in every format.** PLATO writes dates as ISO 8601 has
+them: 500 BCE is `-0499`, 1 BCE is `0000`, and a day is in the Gregorian
+calendar, even before 1582. Linked Places Format and typed dates in linked
+data count the same way, so the tools pass every date across unchanged. On a
+page, a year before the common era is shown in words ("500 BCE"). The tools
+never change a date you give: a year typed into a table is read as ISO 8601,
+so type `-0499` for 500 BCE. The check accepts 29 February in any year the
+Julian calendar had one (1700, say), because it cannot tell which calendar a
+file's days are in. If your file was written before 29 December 2026, when
+PLATO's years before the common era were one less (`-0500` for 500 BCE), see
+[Data written before this rule](linked-data.md#data-written-before-this-rule).
+*Compare two versions* says when one version looks like such a file, and
+*Release a new version* refuses it
+(see [Dates](linked-data.md#dates)).
 
 **Web addresses for your identifiers.** PLATO fixes how the spreadsheet
 tables' identifiers become web addresses, so that every tool gives the same
@@ -566,7 +575,7 @@ the attestations stay in your dataset, and Wikidata gets the summary.
    language) and aliases (the other names); a description, filled in as
    "<kind> in <region>, <country>, attested <first>–<last>" and yours to
    edit (two to twelve words; a year before the common era is written
-   with BCE, as in "attested 500–200 BCE", not as -500; and where two items
+   with BCE, as in "attested 500–200 BCE", not as it is stored (`-0499`); and where two items
    of one batch would have the same English label and description, which
    Wikidata refuses for the second, the panel warns: edit one apart); *Instance of* (P31) from its kind of place,
    or one you choose; *Coordinate location* (P625), written to as many
@@ -637,7 +646,7 @@ the page, under *Scope of the lookups*, in four parts:
   it, so each type chosen is sent with all of them, and its label says how
   many ("Villages (and 1 narrower type)").
 - **When**: **From the year** and **To the year**, either or both (a year
-  before the common era is negative: `-500` for 500 BCE), with **Include
+  before the common era is counted as ISO 8601 does: `-499` for 500 BCE, and `0` for 1 BCE), with **Include
   places with no dates**. Unticked, a place with no dates is left out
   whenever years are given, and the Scope says so: *Places with no dates are
   left out*.
