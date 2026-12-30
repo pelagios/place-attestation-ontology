@@ -1,0 +1,702 @@
+<!doctype html>
+<html class="no-js" lang="en-GB" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta content="Convert historical dates to modern ones: regnal years, saints' days and feasts, Old Style and New Style, and calendars from Hebrew to Japanese. Free, with the reasons shown." name="description" />
+<meta content="Convert historical dates to modern ones: regnal years, saints' days and feasts, Old Style and New Style, and calendars from Hebrew to Japanese. Free, with the reasons shown." property="og:description" />
+<link rel="author" title="About these documents" href="about.html"><link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="An index of places in a text, linked to Pleiades" href="places-in-a-text.html"><link rel="prev" title="Your own table of places: CSV, GeoJSON or a workbook" href="tables-of-places.html">
+        <link rel="canonical" href="https://plato.pelagios.org/guide/chronos.html">
+        <link rel="prefetch" href="_static/plato-mark.svg" as="image">
+
+    <link rel="shortcut icon" href="_static/favicon.svg"><!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
+        <title>Reading historical dates: Chronos - PLATO guide</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" />
+    <link rel="stylesheet" type="text/css" href="_static/plato.css?v=0c54fe58" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">PLATO guide</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="_static/plato-mark.svg" alt="Logo"/>
+  </div>
+  <span class="sidebar-brand-text">PLATO guide</span>
+</a>
+<p class="plato-status">
+  <a class="plato-badge" href="about.html#beta" aria-describedby="plato-status-tip">Beta</a>
+  <span class="plato-tip" id="plato-status-tip" role="tooltip">PLATO is in beta: ready to use, and still being improved. Its terms and schemas may still change between releases. A renamed or withdrawn term is kept, marked as deprecated, for at least one release before it is removed. Each release is archived on Zenodo with its own DOI. PLATO tools has its own badge.</span>
+</p><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="index.html">Why PLATO</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://plato.pelagios.org/tools/">PLATO tools</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ideas.html">The ideas in five minutes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spreadsheets/index.html">Organising data in spreadsheets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spreadsheets/first-dataset.html">A first dataset, step by step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spreadsheets/survey-example.html">A place-name survey example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="annotations.html">Annotations from Recogito</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tei.html">Place names in a TEI edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tables-of-places.html">Your own table of places: CSV, GeoJSON or a workbook</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Reading historical dates: Chronos</a></li>
+<li class="toctree-l1"><a class="reference internal" href="places-in-a-text.html">An index of places in a text, linked to Pleiades</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tools.html">PLATO tools: checking, converting and comparing</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Routes, journeys and networks</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="routes/index.html">Routes, journeys and networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="routes/antonine.html">A route: the Antonine Itinerary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="routes/king-john.html">A journey: King John in 1215</a></li>
+<li class="toctree-l1"><a class="reference internal" href="routes/river-idle.html">A river network: the lower Idle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="routes/datini.html">A network of correspondence: the Datini letters</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="spreadsheets/reference.html">Sheet reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vocabularies.html">Vocabularies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">For developers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="json.html">JSON formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="statistics.html">Statistical tables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linked-data.html">Linked data</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About PLATO</a></li>
+</ul>
+
+</div><div class="sidebar-tree plato-spec-link">
+  <p class="caption" role="heading"><span class="caption-text">Formal specification</span></p>
+  <ul>
+    <li class="toctree-l1"><a class="reference external" href="../index-en.html">Ontology specification</a></li>
+  </ul>
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/pelagios/place-attestation-ontology/blob/main/docs/chronos.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/pelagios/place-attestation-ontology/edit/main/docs/chronos.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="reading-historical-dates-chronos">
+<h1>Reading historical dates: Chronos<a class="headerlink" href="#reading-historical-dates-chronos" title="Link to this heading">¶</a></h1>
+<p>A source seldom writes a date as a database wants it. A deed is given <em>on the
+eve of St Bartholomew, in the twelfth year of Edward III</em>; a letter is dated
+<em>10 February 1688</em>, when the year may or may not have changed on 1 January.
+<strong>Read a historical date</strong> turns such words into the day or days they can
+mean, says why, and says what it had to assume. Its own name is <em>Chronos</em>,
+from the Greek for time.</p>
+<p>It is one of the <a class="reference external" href="https://plato.pelagios.org/tools/">PLATO tools</a>. Open its
+card under <em>Check and convert</em>, or go
+<a class="reference external" href="https://plato.pelagios.org/tools/chronos/">straight to it</a>, where it opens on
+today’s date in every calendar it knows, without changing your own settings. It works in your
+browser, and sends nothing anywhere.</p>
+<section id="three-things-it-always-does">
+<h2>Three things it always does<a class="headerlink" href="#three-things-it-always-does" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>It keeps your source’s words.</strong> A conversion stands beside them, and never
+replaces them.</p></li>
+<li><p><strong>It gives every reading.</strong> Where the words fit several days, you see them
+all, and you choose. It does not pick one for you.</p></li>
+<li><p><strong>It refuses what it cannot read</strong>, and says why. A refusal is an answer
+too: <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">September</span> <span class="pre">1752</span></code> is refused because England had no such day.</p></li>
+</ul>
+</section>
+<section id="periods-are-not-dates">
+<h2>Periods are not dates<a class="headerlink" href="#periods-are-not-dates" title="Link to this heading">¶</a></h2>
+<p>Chronos reads a date: a day, a month or a year. It does not read the name of a
+period, such as “the Bronze Age” or “the Tang dynasty”. For those, see
+<a class="reference external" href="https://perio.do">PeriodO</a>, a gazetteer of periods as scholars have defined
+them. PeriodO is a separate project, and Chronos is not part of it.</p>
+</section>
+<section id="read-one-date">
+<h2>Read one date<a class="headerlink" href="#read-one-date" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Type the date as your source has it, and press <strong>Convert</strong>.</p></li>
+<li><p>Read the answer. The date comes first, with its weekday, as a historian
+writes it now. Then come the reasons, and <strong>This answer assumes</strong>, which
+lists what your source did not say.</p></li>
+<li><p>If there are several readings, look in your source for what decides
+between them: a weekday, a place, the date of a reply.</p></li>
+</ol>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Your source</p></th>
+<th class="head"><p>The answer</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the eve of St Bartholomew, 12 Edward III</p></td>
+<td><p>Sunday 23 August 1338, or Saturday 22 August: the feast was a Monday, and the vigil could then be kept on the Saturday</p></td>
+</tr>
+<tr class="row-odd"><td><p>10 February 1688</p></td>
+<td><p>Friday 10 February 1687/8, or Sunday 10 February 1688/9: the year may have begun on 1 January or on 25 March</p></td>
+</tr>
+<tr class="row-even"><td><p>18 Brumaire an VIII</p></td>
+<td><p>Saturday 9 November 1799</p></td>
+</tr>
+<tr class="row-odd"><td><p>天正十年六月二日</p></td>
+<td><p>Thursday 21 June 1582 in Japan; or 17 June 1539, in an era of Vietnam with the same name</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>If you know more</strong>, say so there: the place, the day on which the writer’s
+year began, or a year that the date leaves out. Each can take a reading away.</p>
+<p><strong>Settings</strong> has the place your sources come from. It is England until you
+change it, and it settles which calendar was in use and when the year began,
+when the date itself names no place and no ruler. You can also ask to see the
+same day in other calendars, and in <em>regnal years</em>: the years of the kings, queens,
+popes and emperors whose reigns held that day, such as <code class="docutils literal notranslate"><span class="pre">17</span> <span class="pre">August,</span> <span class="pre">12</span> <span class="pre">Edward</span> <span class="pre">III</span></code>.
+These choices are kept in your browser. <strong>Today</strong> asks for the day it is.</p>
+<p>The address of the page keeps your question. Bookmark it, or use <strong>Copy
+link</strong>, to come back to the same answer.</p>
+</section>
+<section id="the-other-ways-to-ask">
+<h2>The other ways to ask<a class="headerlink" href="#the-other-ways-to-ask" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Choose</strong> lets you pick a ruler, a year of the reign, and a feast or a day
+of the month, from lists.</p></li>
+<li><p><strong>Calendar</strong> shows a whole year with its feasts, its Easter, its regnal
+years, and the day on which it began where your sources come from.</p></li>
+<li><p><strong>Many dates</strong> converts a list that you paste, one date to a line. The CSV
+file you save has one row for each reading.</p></li>
+<li><p><strong>Table</strong> reads a column of dates in a table that you have already.</p></li>
+</ul>
+</section>
+<section id="read-a-column-of-dates-in-a-table">
+<span id="chronos-table"></span><h2>Read a column of dates in a table<a class="headerlink" href="#read-a-column-of-dates-in-a-table" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Choose <strong>Table</strong>, and then your file: a CSV file, or a workbook (<code class="docutils literal notranslate"><span class="pre">.xlsx</span></code> or
+<code class="docutils literal notranslate"><span class="pre">.ods</span></code>).</p></li>
+<li><p>Check the <strong>Column of dates</strong>. The tool finds the likely one.</p></li>
+<li><p>Give the place, and the day on which the year began, if you know them for
+the whole table. If a column of your table says either for each row, open
+<strong>If a column says this for each row</strong> and name it.</p></li>
+<li><p>Press <strong>Read the column</strong>.</p></li>
+<li><p>Under <strong>Which day is meant?</strong>, choose a reading wherever the words fit
+several. A choice holds for every row with the same words and settings.
+<strong>Any of these</strong> covers all the readings, from the first day to the last.
+<strong>Not settled</strong> leaves the row without days.</p></li>
+<li><p>Look at <strong>Not read</strong>, where each date that could not be read has its reason.</p></li>
+<li><p>Press <strong>Save the table (CSV)</strong>.</p></li>
+</ol>
+<p>You need not settle everything. What you leave is saved with no days, and with
+the reason, so that you can find it again.</p>
+<p><img alt="A table read: two readings of 10 February 1688 to choose between, one date not read with its reason, and the first rows" src="_images/chronos-table.jpg" /></p>
+<p><strong>The table you save</strong> is your own, with these columns after yours. If your
+table has a column of the same name, the new one gets a number: <code class="docutils literal notranslate"><span class="pre">earliest_2</span></code>.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">earliest</span></code>, <code class="docutils literal notranslate"><span class="pre">latest</span></code></p></td>
+<td><p>The first and the last day the date can mean, in ISO 8601 (see <a class="reference internal" href="#chronos-iso">below</a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">date_as_written</span></code></p></td>
+<td><p>Your source’s own words</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">date_in_full</span></code></p></td>
+<td><p>The date as a historian writes it, in the calendar the source used</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">date_calendar</span></code></p></td>
+<td><p>That calendar: <em>Julian</em>, <em>Gregorian</em>, or both if it changed within the date</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">date_status</span></code></p></td>
+<td><p><em>verified</em>, <em>approximate</em>, <em>disputed</em> or <em>unverified</em>; or <em>to be chosen</em>, or <em>not read</em></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">date_readings</span></code></p></td>
+<td><p>How many readings the words have</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">date_explanation</span></code>, <code class="docutils literal notranslate"><span class="pre">date_assumptions</span></code></p></td>
+<td><p>Why, and what was assumed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">date_problem</span></code></p></td>
+<td><p>Why there are no days, if there are none</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chronos_version</span></code></p></td>
+<td><p>Which version of the tables gave the answer</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p id="chronos-from-table"><strong>From “Read my table”.</strong> You can also start there. Where a column is read as
+the date, and some of it is not plain years, press <strong>Work out the days</strong> beside
+that column. If every date has one reading, or none, the days are added at
+once, and you stay where you are. If some have several, this Table page opens
+with your column already read: choose what you can, and press <strong>Use these
+days</strong>. Either way your choices for the other columns are kept, and the page
+says how many dates have days, and which place they were read for. Years, such
+as <code class="docutils literal notranslate"><span class="pre">1212</span></code> or <code class="docutils literal notranslate"><span class="pre">1212-1259</span></code>, and ISO dates are taken as they stand. A date that is
+not settled, or cannot be read, keeps your source’s words and has no days.</p>
+<p><strong>On into PLATO.</strong> The other tools take <code class="docutils literal notranslate"><span class="pre">earliest</span></code> and <code class="docutils literal notranslate"><span class="pre">latest</span></code> as the dates of
+a place, so you can drop the saved file on the page and go on as with any
+<a class="reference internal" href="tables-of-places.html"><span class="std std-doc">table of your own</span></a>.</p>
+</section>
+<section id="how-the-days-are-written">
+<span id="chronos-iso"></span><h2>How the days are written<a class="headerlink" href="#how-the-days-are-written" title="Link to this heading">¶</a></h2>
+<p>Until 1582, and in England until 1752, sources used the <strong>Julian calendar</strong>
+(Old Style). Computers use <strong>ISO 8601</strong>, which carries today’s Gregorian
+calendar back over all the centuries before it existed. The same day has a
+different date in each: 23 August 1338 in the source is <code class="docutils literal notranslate"><span class="pre">1338-08-31</span></code> in ISO
+8601.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">earliest</span></code> and <code class="docutils literal notranslate"><span class="pre">latest</span></code>, and every date in PLATO’s formats, follow ISO 8601,
+so that dates from different sources can be compared.</p></li>
+<li><p><strong>Do not quote an ISO date as the date of a document.</strong> Quote the source’s
+words, or <code class="docutils literal notranslate"><span class="pre">date_in_full</span></code>.</p></li>
+<li><p><strong>A whole year or month stays that year or month.</strong> A deed dated only 1212 is
+written <code class="docutils literal notranslate"><span class="pre">1212</span></code>, and one of June 1215 is <code class="docutils literal notranslate"><span class="pre">1215-06</span></code>. The days they cover were
+those of the source’s calendar, a week or so away from the same days in ISO
+8601.</p></li>
+<li><p><strong>A year of a reign is not a calendar year</strong>, so it is written in days:
+12 Edward III is <code class="docutils literal notranslate"><span class="pre">1338-02-02</span></code> to <code class="docutils literal notranslate"><span class="pre">1339-02-01</span></code>.</p></li>
+<li><p><strong>ISO 8601 has a year 0.</strong> 1 BC is <code class="docutils literal notranslate"><span class="pre">0000</span></code>, and 2 BC is <code class="docutils literal notranslate"><span class="pre">-0001</span></code>.</p></li>
+</ul>
+<div class="warning admonition">
+<p class="admonition-title">If your table already holds ISO dates</p>
+<p>Do not read them again here. A date in figures, such as <code class="docutils literal notranslate"><span class="pre">1338-08-23</span></code>, is taken
+for a day of the calendar your source used, and would be moved by eight days.
+The page tells you when it meets one from before 1583.</p>
+</div>
+</section>
+<section id="what-it-knows">
+<h2>What it knows<a class="headerlink" href="#what-it-knows" title="Link to this heading">¶</a></h2>
+<p>England is covered best: regnal years from William I, double years of grace
+(1688/9), some 200 feasts with their eves, morrows and octaves, law terms,
+fairs, Kalends, Nones and Ides.</p>
+<p>For <strong>the rest of Europe</strong> it knows when the calendar changed and when the year
+began in some 47 states and cities. It knows the regnal years of the popes, of
+the kings of Scots and of France, and of the German kings and emperors; and
+those of some kings of Castile, Portugal, Sicily and Naples, Hungary and
+Bohemia.</p>
+<p><strong>Beyond Europe</strong> it reads dates of Japan, China, Korea, Vietnam and India, and
+the Hebrew, Islamic, Coptic, Ethiopian, Persian, Thai and French Republican
+calendars.</p>
+</section>
+<section id="what-it-cannot-do">
+<h2>What it cannot do<a class="headerlink" href="#what-it-cannot-do" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Western years BC.</strong> “44 BC” is refused. Chinese dates go back to 100 BC.</p></li>
+<li><p><strong>“c. 1250”</strong> is refused, because it does not say how many years on either
+side are meant. Give the limits you would accept: <code class="docutils literal notranslate"><span class="pre">1240x1260</span></code>.</p></li>
+<li><p><strong>A century</strong>, such as “13th century”, is refused.</p></li>
+<li><p><strong>A day in figures alone that could be read in either order</strong>, such as
+23/08/1338, is refused. Write the month as a word.</p></li>
+<li><p><strong>English rulers before 1066</strong> have approximate reigns only.</p></li>
+<li><p><strong>Many kings are missing</strong>: any of Poland, Denmark, Norway or Sweden, and
+several of Spain, Portugal, Sicily, Naples, Hungary and Bohemia. No good
+source was found for the day from which their years were counted.</p></li>
+<li><p><strong>China before 100 BC and Korea before 918</strong>, and some eras of smaller states.
+For Vietnam after 1883 it gives the whole year, not the day.</p></li>
+<li><p><strong>Some eras of India</strong>, among them those of Harsha, Lakshmaṇa Sena and Akbar.</p></li>
+<li><p><strong>An Islamic date may be a day or two out.</strong> The tool follows a fixed rule.
+Where the month was begun by sight of the moon, the day could differ.</p></li>
+<li><p><strong>It does not know your source.</strong> It cannot tell that a scribe wrote the
+wrong year, though it says so when a weekday and a date do not agree.</p></li>
+</ul>
+<p>It has been tried in Chromium, at the size of a desk and of a phone, by
+keyboard, and in light and dark. It has not been tried on a real phone, with a
+screen reader, or in Safari.</p>
+</section>
+<section id="how-far-to-trust-it">
+<h2>How far to trust it<a class="headerlink" href="#how-far-to-trust-it" title="Link to this heading">¶</a></h2>
+<p><strong>Each answer says how sure it is.</strong></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mark</p></th>
+<th class="head"><p>What it means</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Checked</p></td>
+<td><p>The facts used were checked against a source</p></td>
+</tr>
+<tr class="row-odd"><td><p>Approximate</p></td>
+<td><p>The exact day is not known, and the answer is the nearest that can be given</p></td>
+</tr>
+<tr class="row-even"><td><p>Disputed</p></td>
+<td><p>Authorities do not agree about a fact used</p></td>
+</tr>
+<tr class="row-odd"><td><p>Not yet checked</p></td>
+<td><p>A fact used has still to be checked. Check it yourself before you rely on it</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>It was tested on real dates</strong>, taken from printed editions in which the
+editor gives the modern date, and for Japan and China from pages that give both.
+A date counts as right if the day meant is among the readings.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Dates from</p></th>
+<th class="head"><p>Right</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>England</p></td>
+<td><p>100 of 100</p></td>
+</tr>
+<tr class="row-odd"><td><p>The rest of Europe</p></td>
+<td><p>40 of 40</p></td>
+</tr>
+<tr class="row-even"><td><p>German kings and emperors</p></td>
+<td><p>40 of 42</p></td>
+</tr>
+<tr class="row-odd"><td><p>France</p></td>
+<td><p>57 of 58</p></td>
+</tr>
+<tr class="row-even"><td><p>Castile, Portugal, Sicily, Naples, Byzantium</p></td>
+<td><p>41 of 53</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hungary</p></td>
+<td><p>16 of 20</p></td>
+</tr>
+<tr class="row-even"><td><p>Japan and China</p></td>
+<td><p>142 of 156</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These figures flatter it. They were reached after the faults that the same
+dates showed had been mended. At its first run it read 81 of the 100 English
+dates. Expect it to miss some wordings in a kind of document it has not met.</p>
+</section>
+<section id="tell-us-about-a-date">
+<h2>Tell us about a date<a class="headerlink" href="#tell-us-about-a-date" title="Link to this heading">¶</a></h2>
+<p>If it reads a date wrongly, or cannot read one that it should, please
+<a class="reference external" href="https://github.com/pelagios/plato-tools/issues/new?template=chronos-date.yml">tell us</a>.
+Give the words exactly, where they are found, and the day you think they mean.
+This needs an account on GitHub, and what you write there is public.</p>
+</section>
+<section id="on-the-command-line-and-in-your-own-program">
+<h2>On the command line, and in your own program<a class="headerlink" href="#on-the-command-line-and-in-your-own-program" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">plato-tools</span> <span class="pre">dates</span></code> reads a column in the same way:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">plato</span><span class="o">-</span><span class="n">tools</span> <span class="n">dates</span> <span class="o">--</span><span class="n">column</span> <span class="n">date</span> <span class="n">deeds</span><span class="o">.</span><span class="n">csv</span>
+</pre></div>
+</div>
+<p>It writes <code class="docutils literal notranslate"><span class="pre">deeds-dates.csv</span></code>. It never chooses for you: a date with several
+readings is left without days, unless you give <code class="docutils literal notranslate"><span class="pre">--several</span> <span class="pre">all</span></code>, which covers
+them all. With <code class="docutils literal notranslate"><span class="pre">--keep-plain</span></code>, years and ISO dates are taken as they stand, as
+“Read my table” takes them. <code class="docutils literal notranslate"><span class="pre">plato-tools</span> <span class="pre">dates</span> <span class="pre">--read</span> <span class="pre">&quot;12</span> <span class="pre">Edward</span> <span class="pre">III&quot;</span></code> reads one date.</p>
+<p>The tables of rulers, feasts and calendars, each value with its source, and the
+code in Python and JavaScript, are free to use:
+<a class="reference external" href="https://github.com/pelagios/plato-tools/tree/main/chronos">how to use them</a>.</p>
+</section>
+<section id="sources-credit-and-licence">
+<h2>Sources, credit and licence<a class="headerlink" href="#sources-credit-and-licence" title="Link to this heading">¶</a></h2>
+<p><strong>Sources</strong>, at the top of the page, lists every work the tables rest on.</p>
+<p>The tables, text and logo are under
+<a class="reference external" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, and the code under the
+BSD 3-Clause Licence. Please credit: Stephen Gadd, <em>Chronos: historical dates</em>
+(2026), <a class="reference external" href="https://plato.pelagios.org/tools/#chronos">https://plato.pelagios.org/tools/#chronos</a>. Some of the East Asian
+tables are the work of others, whose
+<a class="reference external" href="https://plato.pelagios.org/tools/chronos/notices.txt">notices</a> must go with
+them.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="places-in-a-text.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">An index of places in a text, linked to Pleiades</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="tables-of-places.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Your own table of places: CSV, GeoJSON or a workbook</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Pelagios Network Place Working Group (CC BY 4.0)
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Reading historical dates: Chronos</a><ul>
+<li><a class="reference internal" href="#three-things-it-always-does">Three things it always does</a></li>
+<li><a class="reference internal" href="#periods-are-not-dates">Periods are not dates</a></li>
+<li><a class="reference internal" href="#read-one-date">Read one date</a></li>
+<li><a class="reference internal" href="#the-other-ways-to-ask">The other ways to ask</a></li>
+<li><a class="reference internal" href="#read-a-column-of-dates-in-a-table">Read a column of dates in a table</a></li>
+<li><a class="reference internal" href="#how-the-days-are-written">How the days are written</a></li>
+<li><a class="reference internal" href="#what-it-knows">What it knows</a></li>
+<li><a class="reference internal" href="#what-it-cannot-do">What it cannot do</a></li>
+<li><a class="reference internal" href="#how-far-to-trust-it">How far to trust it</a></li>
+<li><a class="reference internal" href="#tell-us-about-a-date">Tell us about a date</a></li>
+<li><a class="reference internal" href="#on-the-command-line-and-in-your-own-program">On the command line, and in your own program</a></li>
+<li><a class="reference internal" href="#sources-credit-and-licence">Sources, credit and licence</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=809ddda4"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/translations.js?v=8fd896e3"></script>
+    <script src="_static/plato-tooltip.js?v=d3050378"></script>
+    </body>
+</html>
