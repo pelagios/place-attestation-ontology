@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to PLATO are recorded here. The ontology is experimental.
+All notable changes to PLATO are recorded here. The ontology is in beta.
 
 Until 0.5.0 it had no implementations and no data published in its namespace,
 so a renamed term was removed outright rather than kept as a deprecated
@@ -11,7 +11,14 @@ marked `owl:deprecated` with a pointer to its replacement, for at least one
 release before it is removed. The changes recorded under 0.5.0 and earlier
 were made under the earlier policy.
 
-## Unreleased
+## 0.9.0-beta.1
+
+Released 2026-12-30. The first beta: ready to use, and still being improved;
+terms may still change between releases. Dates are strict ISO 8601, which changes
+what some existing data means: **read the next section if you have dates
+before the common era, or days from a Julian calendar.** No term, key or
+pattern changes, and a document that validated against alpha.3 still does. The
+guide has two new pages, and follows PLATO tools as they now are.
 
 ### Dates are strict ISO 8601
 
@@ -38,12 +45,15 @@ data.
 - The ontology (`plato:start_earliest`, which speaks for the other bounds and
   for a gazetteer's `dcat:startDate` and `endDate`; `plato:edtf_string`), the
   schema's `isoOrYear` and `edtfString`, the context's note on typing bounds,
-  the tables' `from` columns and the guide say so. The guide's linked data
+  the tables' `from` and `temporal_from` columns and the guide say so. The guide's linked data
   page has a section, *Dates*.
 - No pattern, term or key changes, and a document that validated before still
   does. **But existing data may now mean something else.** Add one to each
   year before the common era written the older way (`-0500` becomes `-0499`,
-  `-0001` becomes `0000`), and convert Julian days. Nothing in a file says how
+  `-0001` becomes `0000`), and convert Julian days. Leave alone years that
+  already count as ISO 8601 does, as those from Linked Places Format, EDTF or
+  typed RDF should. The same goes for an `edtfString`, the period a dataset
+  covers and the dates of its sources. Nothing in a file says how
   it was written, so this cannot be done safely by a program.
 - Examples. King John's itinerary (`examples/king-john-itinerary.ttl`,
   `schemas/examples/place-centric-king-john.json`,
@@ -52,8 +62,34 @@ data.
   the labels as before. The Constantinople example's date for Herodotus, about
   440 to 420 BC, is `-0439` to `-0419` (it was `-0440` to `-0420`), and the
   Trismegistos example's "BC 144 - AD 99" and "BC 236 - AD 75" begin at
-  `-0143` and `-0235`. `scripts/gregorian_days.py` converts a Julian day, and
+  `-0143` and `-0235`. The judgements example's "c. 12,000–10,000 BCE" is
+  `-11999` to `-9999`. `scripts/gregorian_days.py` converts a Julian day, and
   tests itself (`--test`).
+
+### Guide
+
+- *Reading historical dates (Chronos)*, a new page: turning one date, or a
+  column of them, into days, what the tool cannot do, and how far to trust it.
+- *An index of places in a text*, a new page: an editor's index taken through
+  *Map your data* to Pleiades and Linked Places Format.
+- The tools page has a table of what leaves your computer, to whom and when;
+  a how-to for georeferencing a map; and *Map your data* rewritten to follow
+  the workflow as it now is. The large-dataset figures say when they were
+  measured.
+- The front page says that all the PLATO tools are now in beta (it had said
+  that they were experimental, with one workflow in beta testing).
+
+### Site
+
+- The site's former address, <https://pelagios.org/place-attestation-ontology/>,
+  forwards each page to the same path on <https://plato.pelagios.org/>. The
+  ontology, schemas and releases are still served there as files, so software
+  that fetches them from the former address still works.
+
+### Schemas
+
+- The context's `$comment` records its verification for 0.9.0-beta.1. The
+  mappings are unchanged.
 
 ## 0.9.0-alpha.3
 

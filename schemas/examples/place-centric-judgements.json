@@ -198,8 +198,8 @@
           ],
           "timespans": [
             {
-              "startEarliest": "-12000",
-              "endLatest": "-10000",
+              "startEarliest": "-11999",
+              "endLatest": "-9999",
               "sourceLabel": "c. 12,000–10,000 BCE"
             }
           ],

@@ -6,10 +6,10 @@
 # PLATO — Place Attestation Ontology
 
 [![DOI: 10.5281/zenodo.21688313](badges/doi.svg)](https://doi.org/10.5281/zenodo.21688313)
-[![status: experimental](badges/status.svg)](#status)
+[![status: beta](badges/status.svg)](#status)
 [![version](badges/version.svg)](CITATION.cff)
 
-<a id="status"></a>**Status: experimental — published for discussion and review; not yet stable.**
+<a id="status"></a>**Status: beta. Ready to use, and still being improved; terms may still change between releases.**
 
 ## What is this?
 

@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const STATUS = 'experimental';
+export const STATUS = 'beta';
 
 // Advance widths of printable ASCII (space to ~), in tenths of a pixel at 11px; other characters
 // are taken as 7px.

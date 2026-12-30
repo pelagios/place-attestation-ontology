@@ -20,10 +20,10 @@
 
 <https://w3id.org/plato>
     a owl:Ontology ;
-    owl:versionInfo "0.9.0-alpha.3" ;
-    owl:versionIRI <https://w3id.org/plato/0.9.0-alpha.3> ;
-    owl:priorVersion <https://w3id.org/plato/0.9.0-alpha.2> ;
-    dcterms:issued "2026-11-16"^^xsd:date ;
+    owl:versionInfo "0.9.0-beta.1" ;
+    owl:versionIRI <https://w3id.org/plato/0.9.0-beta.1> ;
+    owl:priorVersion <https://w3id.org/plato/0.9.0-alpha.3> ;
+    dcterms:issued "2026-12-30"^^xsd:date ;
     dcterms:title "PLATO — Place Attestation Ontology"@en ;
     dcterms:description """
         An ontology for representing historical place knowledge as attestations:
@@ -48,7 +48,7 @@
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:created "2026-02-16"^^xsd:date ;
     bibo:doi "10.5281/zenodo.21688313" ;
-    dcterms:bibliographicCitation "Gadd, Stephen, and the Pelagios Network Place Working Group. PLATO — Place Attestation Ontology, version 0.9.0-alpha.3. Zenodo, 2026. https://doi.org/10.5281/zenodo.21688313" ;
+    dcterms:bibliographicCitation "Gadd, Stephen, and the Pelagios Network Place Working Group. PLATO — Place Attestation Ontology, version 0.9.0-beta.1. Zenodo, 2026. https://doi.org/10.5281/zenodo.21688313" ;
     dcat:keyword "ontology"@en, "historical gazetteer"@en, "place"@en, "attestation"@en,
         "provenance"@en, "linked open data"@en, "digital humanities"@en ;
     rdfs:seeAlso <https://plato.pelagios.org/index-en.html> ;
@@ -2178,9 +2178,10 @@ plato:start_earliest
         end_earliest and end_latest, and to the dcat:startDate and dcat:endDate of the period
         a Gazetteer covers (dcterms:temporal).
 
-        Until 29 December 2026 these comments said that years before the common era were
-        historical ('-0500' for 500 BCE, with no year 0), and said nothing of the calendar. Data
-        written then may be a year out before the common era, and may hold Julian days.
+        Up to 0.9.0-alpha.3 PLATO was not consistent about years before the common era: these
+        comments referred to xsd:gYear, while the JSON Schema gave '-0500' as 500 BCE. Nor did it
+        say which calendar a day was in. Data written then may be a year out before the common
+        era, and may hold Julian days.
     """@en ;
     rdfs:domain plato:Timespan ;
     rdfs:range rdfs:Literal .

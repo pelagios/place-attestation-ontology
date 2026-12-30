@@ -105,7 +105,7 @@
           {
             "name": "temporal_from",
             "titles": "temporal_from",
-            "dc:description": "The earliest year or date the dataset covers, with at least four digits. Optional.",
+            "dc:description": "The earliest year or date the dataset covers, as ISO 8601 has it: a year of at least four digits, or YYYY-MM or YYYY-MM-DD. A year before the common era is one less than its number (-0499 for 500 BCE, 0000 for 1 BCE), and a day is in the Gregorian calendar, carried back before 1582. Optional.",
             "skos:example": "0921",
             "aboutUrl": "#dataset-coverage",
             "propertyUrl": "http://www.w3.org/ns/dcat#startDate",
@@ -277,7 +277,7 @@
           {
             "name": "from",
             "titles": "from",
-            "dc:description": "Earliest year or date the source can have been made, with at least four digits, or YYYY-MM-DD. Optional.",
+            "dc:description": "Earliest year or date the source can have been made, as ISO 8601 has it: a year of at least four digits, or YYYY-MM or YYYY-MM-DD. A year before the common era is one less than its number (-0499 for 500 BCE, 0000 for 1 BCE), and a day is in the Gregorian calendar, carried back before 1582; the date as the source or catalogue gives it goes in date. Optional.",
             "skos:example": "1086",
             "aboutUrl": "#{source_id}-time",
             "propertyUrl": "https://w3id.org/plato#start_earliest",
@@ -289,7 +289,7 @@
           {
             "name": "to",
             "titles": "to",
-            "dc:description": "Latest year or date the source can have been made. Optional.",
+            "dc:description": "Latest year or date the source can have been made, in the same form as 'from'. Optional.",
             "skos:example": "1087",
             "aboutUrl": "#{source_id}-time",
             "propertyUrl": "https://w3id.org/plato#end_latest",
