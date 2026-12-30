@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      Turn the places you annotated in Recogito into sourced evidence about places: what is kept, what is left out, and how to convert it in your browser.
+    "property=og:description": >-
+      Turn the places you annotated in Recogito into sourced evidence about places: what is kept, what is left out, and how to convert it in your browser.
+---
+
 # Annotations from Recogito
 
 If you have read a text, a map or a table in

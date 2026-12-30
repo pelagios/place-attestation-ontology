@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      Record historical routes, journeys, itineraries and networks between places, each stage with its source and its dates.
+    "property=og:description": >-
+      Record historical routes, journeys, itineraries and networks between places, each stage with its source and its dates.
+---
+
 # Routes, journeys and networks
 
 Not everything a gazetteer holds is a place in the everyday sense. A Roman

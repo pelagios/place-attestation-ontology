@@ -21,6 +21,8 @@ templates_path = ["_templates"]
 
 html_theme = "furo"
 html_title = "PLATO guide"
+# Each page names its own address, for search engines; each says what it is about in its front matter (html_meta).
+html_baseurl = "https://plato.pelagios.org/guide/"
 html_static_path = ["_static"]
 html_favicon = "_static/logo/favicon.svg"
 html_logo = "_static/logo/plato-mark.svg"

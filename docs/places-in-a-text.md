@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      A worked example: from the place names in a text to an index of places linked to Pleiades, and to a file in Linked Places Format.
+    "property=og:description": >-
+      A worked example: from the place names in a text to an index of places linked to Pleiades, and to a file in Linked Places Format.
+---
+
 # An index of places in a text, linked to Pleiades
 
 Many editions and studies keep an index of the places a text mentions: for each

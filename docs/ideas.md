@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      How PLATO records historical places: every name, location and date is a statement with its own source, so that sources can disagree and nothing is flattened.
+    "property=og:description": >-
+      How PLATO records historical places: every name, location and date is a statement with its own source, so that sources can disagree and nothing is flattened.
+---
+
 # The ideas in five minutes
 
 PLATO rests on one idea: **what we know about a place is a collection of

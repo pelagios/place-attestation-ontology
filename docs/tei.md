@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      Take the place names out of a TEI edition as sourced evidence, with the passages they come from, in your browser.
+    "property=og:description": >-
+      Take the place names out of a TEI edition as sourced evidence, with the passages they come from, in your browser.
+---
+
 # Place names in a TEI edition
 
 If you have edited a text in [TEI](https://tei-c.org/) XML, EpiDoc included,

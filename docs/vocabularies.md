@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      The lists of terms PLATO uses for kinds of place, relations, certainty and names, and how to use your own.
+    "property=og:description": >-
+      The lists of terms PLATO uses for kinds of place, relations, certainty and names, and how to use your own.
+---
+
 # Vocabularies
 
 Some columns in the spreadsheets, and some fields in JSON, take a word from a

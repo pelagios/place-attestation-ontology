@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      PLATO's JSON formats for data about historical places, with examples and the schemas that check them.
+    "property=og:description": >-
+      PLATO's JSON formats for data about historical places, with examples and the schemas that check them.
+---
+
 # JSON formats
 
 If you produce data with your own software, PLATO has two JSON formats for

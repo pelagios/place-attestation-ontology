@@ -1,4 +1,13 @@
-# Checking, converting and comparing
+---
+myst:
+  html_meta:
+    "description": >-
+      How to use the free PLATO tools: check and convert place data, match names with gazetteers, georeference old maps, convert historical dates, and publish a dataset.
+    "property=og:description": >-
+      How to use the free PLATO tools: check and convert place data, match names with gazetteers, georeference old maps, convert historical dates, and publish a dataset.
+---
+
+# PLATO tools: checking, converting and comparing
 
 [PLATO tools](https://plato.pelagios.org/tools/) works on data in PLATO's
 shape. It checks a file for mistakes, converts it to another format, and shows

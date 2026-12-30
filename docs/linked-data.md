@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      Publish data about historical places as linked data with PLATO: addresses, RDF, dates in ISO 8601, and links to other gazetteers.
+    "property=og:description": >-
+      Publish data about historical places as linked data with PLATO: addresses, RDF, dates in ISO 8601, and links to other gazetteers.
+---
+
 # Linked data
 
 PLATO is an OWL ontology. Everything in this guide, from the spreadsheets to

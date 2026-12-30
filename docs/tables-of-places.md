@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      Turn a spreadsheet, CSV or GeoJSON file of historical places into sourced data: match the columns, look up the names, and work out dates written in a source's own words.
+    "property=og:description": >-
+      Turn a spreadsheet, CSV or GeoJSON file of historical places into sourced data: match the columns, look up the names, and work out dates written in a source's own words.
+---
+
 # Your own table of places: CSV, GeoJSON or a workbook
 
 Many projects keep their places in a table of their own: a spreadsheet, as an

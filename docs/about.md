@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      What PLATO, the Place Attestation Ontology, is, who makes it, how to cite it and how to take part.
+    "property=og:description": >-
+      What PLATO, the Place Attestation Ontology, is, who makes it, how to cite it and how to take part.
+---
+
 # About PLATO
 
 PLATO, the Place Attestation Ontology, is developed by the

@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      Convert historical dates to modern ones: regnal years, saints' days and feasts, Old Style and New Style, and calendars from Hebrew to Japanese. Free, with the reasons shown.
+    "property=og:description": >-
+      Convert historical dates to modern ones: regnal years, saints' days and feasts, Old Style and New Style, and calendars from Hebrew to Japanese. Free, with the reasons shown.
+---
+
 # Reading historical dates: Chronos
 
 A source seldom writes a date as a database wants it. A deed is given *on the

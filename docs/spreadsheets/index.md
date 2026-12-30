@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      Organise data about historical places in linked spreadsheet tables, starting from a free template workbook.
+    "property=og:description": >-
+      Organise data about historical places in linked spreadsheet tables, starting from a free template workbook.
+---
+
 # Organising data in spreadsheets
 
 You can put your data into PLATO's shape with an ordinary spreadsheet in

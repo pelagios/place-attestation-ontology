@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      A guide to organising data about historical places with PLATO: spreadsheets, gazetteers, maps, dates and linked data, with free tools that run in your browser.
+    "property=og:description": >-
+      A guide to organising data about historical places with PLATO: spreadsheets, gazetteers, maps, dates and linked data, with free tools that run in your browser.
+---
+
 # PLATO: a guide to organising data about places
 
 A short introduction to PLATO and its tools, as slides:

@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      Turn historical census and statistical tables into figures about places, each with its source, and into an RDF Data Cube.
+    "property=og:description": >-
+      Turn historical census and statistical tables into figures about places, each with its source, and into an RDF Data Cube.
+---
+
 # Statistical tables
 
 Census volumes, returns and other statistical sources give figures, not

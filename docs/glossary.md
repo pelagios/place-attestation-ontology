@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      Plain definitions of the words used in PLATO: attestation, gazetteer, relation, source, and others.
+    "property=og:description": >-
+      Plain definitions of the words used in PLATO: attestation, gazetteer, relation, source, and others.
+---
+
 # Glossary
 
 
