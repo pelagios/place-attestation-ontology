@@ -10,7 +10,7 @@ from the Greek for time.
 It is one of the [PLATO tools](https://plato.pelagios.org/tools/). Open its
 card under *Check and convert*, or go
 [straight to it](https://plato.pelagios.org/tools/chronos/), where it opens on
-today's date. It works in your
+today's date in every calendar it knows, without changing your own settings. It works in your
 browser, and sends nothing anywhere.
 
 ## Three things it always does
@@ -51,7 +51,9 @@ year began, or a year that the date leaves out. Each can take a reading away.
 **Settings** has the place your sources come from. It is England until you
 change it, and it settles which calendar was in use and when the year began,
 when the date itself names no place and no ruler. You can also ask to see the
-same day in other calendars. These choices are kept in your browser.
+same day in other calendars, and in *regnal years*: the years of the kings, queens,
+popes and emperors whose reigns held that day, such as `17 August, 12 Edward III`.
+These choices are kept in your browser. **Today** asks for the day it is.
 
 The address of the page keeps your question. Bookmark it, or use **Copy
 link**, to come back to the same answer.
