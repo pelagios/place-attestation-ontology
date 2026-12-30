@@ -1271,7 +1271,7 @@ lookup panel (see [the WHG token](#the-whg-token)).
 **Georeference a map** (its card under *Identify and locate*, or
 [straight to it](https://plato.pelagios.org/tools/#georef)) places a picture
 of a map on the world map. This is called *georeferencing*: saying where on the
-earth each part of the picture belongs. It is experimental.
+earth each part of the picture belongs.
 
 ![The tool as it opens: the five starting steps, the Map image and World map tabs, and the column of tools on the right](_static/georeference-a-map-start.jpg)
 

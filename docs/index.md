@@ -87,11 +87,11 @@ gives you three things.
   (first the regions they lie in, if your table gives them and you choose to
   use them), and each takes its location from its match or is drawn, including
   over a georeferenced historical map. The result is checked, and you get your
-  table back, or the full dataset in PLATO. PLATO tools are
-  experimental and under development; one workflow, *Map your data*, is in
-  beta testing. It runs in your browser and never uploads your file. The names
-  of your places are sent to WHG to be looked up, when you say so. You can use
-  it whether or not you contribute to WHG.
+  table back, or the full dataset in PLATO. *Map your data* runs in your
+  browser and never uploads your file. The names of your places are sent to
+  WHG to be looked up, when you say so. You can use it whether or not you
+  contribute to WHG. All the PLATO tools are now in beta: ready to use, and
+  still being improved.
   :::
 
 **Nothing is flattened.**

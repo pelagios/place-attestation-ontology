@@ -9,7 +9,8 @@ from the Greek for time.
 
 It is one of the [PLATO tools](https://plato.pelagios.org/tools/). Open its
 card under *Bring your data in*, or go
-[straight to it](https://plato.pelagios.org/tools/#chronos). It works in your
+[straight to it](https://plato.pelagios.org/tools/chronos/), where it opens on
+today's date. It works in your
 browser, and sends nothing anywhere.
 
 ## Three things it always does
@@ -20,6 +21,13 @@ browser, and sends nothing anywhere.
   all, and you choose. It does not pick one for you.
 - **It refuses what it cannot read**, and says why. A refusal is an answer
   too: `3 September 1752` is refused because England had no such day.
+
+## Periods are not dates
+
+Chronos reads a date: a day, a month or a year. It does not read the name of a
+period, such as "the Bronze Age" or "the Tang dynasty". For those, see
+[PeriodO](https://perio.do), a gazetteer of periods as scholars have defined
+them. PeriodO is a separate project, and Chronos is not part of it.
 
 ## Read one date
 
@@ -94,6 +102,17 @@ table has a column of the same name, the new one gets a number: `earliest_2`.
 | `date_explanation`, `date_assumptions` | Why, and what was assumed |
 | `date_problem` | Why there are no days, if there are none |
 | `chronos_version` | Which version of the tables gave the answer |
+
+(chronos-from-table)=
+**From "Read my table".** You can also start there. Where a column is read as
+the date, and some of it is not plain years, press **Work out the days** beside
+that column. If every date has one reading, or none, the days are added at
+once, and you stay where you are. If some have several, this Table page opens
+with your column already read: choose what you can, and press **Use these
+days**. Either way your choices for the other columns are kept, and the page
+says how many dates have days, and which place they were read for. Years, such
+as `1212` or `1212-1259`, and ISO dates are taken as they stand. A date that is
+not settled, or cannot be read, keeps your source's words and has no days.
 
 **On into PLATO.** The other tools take `earliest` and `latest` as the dates of
 a place, so you can drop the saved file on the page and go on as with any
@@ -214,7 +233,8 @@ plato-tools dates --column date deeds.csv
 
 It writes `deeds-dates.csv`. It never chooses for you: a date with several
 readings is left without days, unless you give `--several all`, which covers
-them all. `plato-tools dates --read "12 Edward III"` reads one date.
+them all. With `--keep-plain`, years and ISO dates are taken as they stand, as
+"Read my table" takes them. `plato-tools dates --read "12 Edward III"` reads one date.
 
 The tables of rulers, feasts and calendars, each value with its source, and the
 code in Python and JavaScript, are free to use:
