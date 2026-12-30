@@ -8,7 +8,7 @@ mean, says why, and says what it had to assume. Its own name is *Chronos*,
 from the Greek for time.
 
 It is one of the [PLATO tools](https://plato.pelagios.org/tools/). Open its
-card under *Bring your data in*, or go
+card under *Check and convert*, or go
 [straight to it](https://plato.pelagios.org/tools/chronos/), where it opens on
 today's date. It works in your
 browser, and sends nothing anywhere.
