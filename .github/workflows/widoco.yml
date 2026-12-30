@@ -173,7 +173,9 @@ jobs:
           <!DOCTYPE html>
           <html lang="en"><head>
           <meta charset="utf-8">
-          <title>PLATO</title>
+          <title>PLATO, the Place Attestation Ontology: guide and specification</title>
+          <meta name="description" content="PLATO is an open standard for data about historical places, in which every name, location and date keeps its source. Read the guide, or the ontology's specification.">
+          <link rel="canonical" href="https://plato.pelagios.org/guide/">
           <script>
           location.replace(location.hash.length > 1 ? "index-en.html" + location.hash : "guide/");
           </script>
@@ -254,8 +256,15 @@ jobs:
           /tmp/rdf/bin/pip install --quiet -r docs/requirements.txt
           /tmp/rdf/bin/sphinx-build -W --keep-going -q -b html docs "$PUBLISH_DIR/guide"
 
-          # Point newcomers at the guide from the top of Widoco's formal reference.
+          # Point newcomers at the guide from the top of Widoco's formal reference,
+          # and give its head what Widoco leaves out, for search engines: a
+          # description, and the page's own address (the same page is reached
+          # from w3id.org/plato and from the former address). They go first in the
+          # head, and the title with them: Widoco puts a <div> (its dark-mode
+          # switch) in the head before the title, and there an HTML parser ends the
+          # head, so that a canonical link after it is in the body and is ignored.
           /tmp/rdf/bin/python - "$PUBLISH_DIR/index-en.html" << 'PY'
+          import re
           import sys
           path = sys.argv[1]
           html = open(path, encoding="utf-8").read()
@@ -264,8 +273,31 @@ jobs:
                     '<a href="guide/"><strong>Start with the guide</strong></a>: why PLATO, and how to organise '
                     'data about places in an ordinary spreadsheet. This page is the formal reference.</p>')
           assert "</h1>" in html, "Widoco page has no </h1> to put the guide link after"
-          open(path, "w", encoding="utf-8").write(html.replace("</h1>", "</h1>" + banner, 1))
-          print("guide link added to index-en.html")
+          html = html.replace("</h1>", "</h1>" + banner, 1)
+
+          address = "https://plato.pelagios.org/index-en.html"
+          title = "PLATO, the Place Attestation Ontology: specification"
+          description = ("The specification of PLATO, the Place Attestation Ontology: every class and property for "
+                         "recording the names, locations, types and dates of historical places, each with its source.")
+          head = "".join(f"\n{tag}" for tag in (
+              f'<meta name="description" content="{description}">',
+              f'<link rel="canonical" href="{address}">',
+              '<meta property="og:type" content="website">',
+              '<meta property="og:site_name" content="PLATO">',
+              f'<meta property="og:title" content="{title}">',
+              f'<meta property="og:description" content="{description}">',
+              f'<meta property="og:url" content="{address}">'))
+          top = html.split("<body", 1)[0]
+          titles = re.findall(r"<title>[^<]*</title>", top)
+          assert len(titles) == 1, "Widoco page has not one <title> in its head"
+          charset = re.findall(r"<head>\s*<meta [^>]*charset=[^>]*>", top)
+          assert len(charset) == 1, "Widoco page does not begin its head with its charset"
+          for mark in ('name="description"', 'rel="canonical"', 'property="og:'):
+              assert mark not in top, f"Widoco now writes {mark} itself: leave it out here"
+          html = html.replace(titles[0], "", 1)
+          html = html.replace(charset[0], charset[0] + "\n" + titles[0] + head, 1)
+          open(path, "w", encoding="utf-8").write(html)
+          print("guide link, description and address added to index-en.html")
           PY
 
           # Verify

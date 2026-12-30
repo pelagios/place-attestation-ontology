@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      A worked example: the lower River Idle, from Mattersey to the Trent, recorded as a river network with dated evidence of its navigation and of works on it.
+    "property=og:description": >-
+      A worked example: the lower River Idle, from Mattersey to the Trent, recorded as a river network with dated evidence of its navigation and of works on it.
+---
+
 # A river network: the lower Idle
 
 The River Idle rises in Nottinghamshire and flows north past Retford,

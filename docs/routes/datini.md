@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      A worked example: the letters of the Datini company, a medieval merchant's firm, recorded as a network of cities joined by the post that ran between them.
+    "property=og:description": >-
+      A worked example: the letters of the Datini company, a medieval merchant's firm, recorded as a network of cities joined by the post that ran between them.
+---
+
 # A network of correspondence: the Datini letters
 
 Francesco di Marco Datini, a merchant of Prato who died in 1410, ran a firm

@@ -11,6 +11,14 @@ marked `owl:deprecated` with a pointer to its replacement, for at least one
 release before it is removed. The changes recorded under 0.5.0 and earlier
 were made under the earlier policy.
 
+## Unreleased
+
+### Site
+
+- For search engines: the specification has a description and names its own
+  address, the site's root has a fuller title and a description, and each page
+  of the guide says what it is about and which address is its own.
+
 ## 0.9.0-beta.1
 
 Released 2026-12-30. The first beta: ready to use, and still being improved;

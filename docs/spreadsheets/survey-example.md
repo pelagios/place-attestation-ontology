@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      How to record a place-name survey in spreadsheets: manuscripts copied later than their text, where a form is found on the page, and an editor's readings.
+    "property=og:description": >-
+      How to record a place-name survey in spreadsheets: manuscripts copied later than their text, where a form is found on the page, and an editor's readings.
+---
+
 # A place-name survey example
 
 Place-name surveys, cartularies and editions record things a simple list of

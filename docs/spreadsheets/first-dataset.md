@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      Build a small dataset about historical places step by step, in a spreadsheet, from one source: a London customs account of 1480 to 1485.
+    "property=og:description": >-
+      Build a small dataset about historical places step by step, in a spreadsheet, from one source: a London customs account of 1480 to 1485.
+---
+
 # A first dataset, step by step
 
 This walkthrough builds a small dataset from one source: a London customs

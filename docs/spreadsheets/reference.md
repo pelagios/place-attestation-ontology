@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      Every sheet and column of temPlato, PLATO's spreadsheet template for data about historical places: what to put in it, an example, and the values it accepts.
+    "property=og:description": >-
+      Every sheet and column of temPlato, PLATO's spreadsheet template for data about historical places: what to put in it, an example, and the values it accepts.
+---
+
 # Sheet reference
 
 :::{admonition} Where this page fits

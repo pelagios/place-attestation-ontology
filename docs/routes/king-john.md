@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      A worked example: King John's journey in the weeks around the sealing of Magna Carta in 1215, recorded stop by stop with the dates the source gives.
+    "property=og:description": >-
+      A worked example: King John's journey in the weeks around the sealing of Magna Carta in 1215, recorded stop by stop with the dates the source gives.
+---
+
 # A journey: King John in 1215
 
 Medieval kings moved constantly, and the letters they sent out were

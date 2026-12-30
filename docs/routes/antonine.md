@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    "description": >-
+      A worked example: two Roman roads of the Antonine Itinerary, from London to Dover and to Lympne, recorded as routes with their stations in order and the distances between them.
+    "property=og:description": >-
+      A worked example: two Roman roads of the Antonine Itinerary, from London to Dover and to Lympne, recorded as routes with their stations in order and the distances between them.
+---
+
 # A route: the Antonine Itinerary
 
 The Antonine Itinerary is a Roman list of roads, compiled probably in the
