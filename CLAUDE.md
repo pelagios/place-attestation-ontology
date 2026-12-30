@@ -84,7 +84,7 @@ The workflow also inserts a "Start with the guide" banner after the first `</h1>
 
 ## Releases
 
-PLATO is alpha. From 0.9.0, releases are SemVer pre-releases: `0.9.0-alpha.1`, `alpha.2` and so on, then `beta.N` once beta testing starts, each marked as a GitHub pre-release. `v0.8.0` and earlier tags are never retagged or altered, because their DOIs point at them. Below, `X.Y.Z` includes any pre-release suffix (`0.9.0-alpha.1`).
+PLATO is in beta, since `0.9.0-beta.1`. From 0.9.0, releases are SemVer pre-releases: `0.9.0-alpha.1` to `alpha.3`, then `beta.1`, `beta.2` and so on, each marked as a GitHub pre-release. `v0.8.0` and earlier tags are never retagged or altered, because their DOIs point at them. Below, `X.Y.Z` includes any pre-release suffix (`0.9.0-alpha.1`).
 
 A release bumps the version in these places, which must stay in step:
 

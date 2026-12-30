@@ -202,14 +202,20 @@ passes to and from them unchanged: 500 BCE is the plain text `"-0499"` or
 
 ### Data written before this rule
 
-Until 29 December 2026 PLATO described years before the common era as
-historians write them: `-0500` for 500 BCE, with no year 0. It did not say
-which calendar a day was in. If you have data from before then:
+Up to version 0.9.0-alpha.3, PLATO's JSON Schema gave `-0500` as 500 BCE, as a
+historian might write it. PLATO did not say which calendar a day was in. If
+you have data written before 0.9.0-beta.1:
 
-- add one to each year before the common era (`-0500` becomes `-0499`, and
-  `-0001` becomes `0000`);
+- find out how its years before the common era were written. If `-0500` was
+  meant as 500 BCE, add one to each such year (`-0500` becomes `-0499`, and
+  `-0001` becomes `0000`). If the years already count as ISO 8601 does, as
+  they should where they came from Linked Places Format, EDTF or typed RDF,
+  leave them alone;
 - convert each Julian day to its Gregorian day, and keep the source's wording
-  in `sourceLabel`.
+  in `sourceLabel`. If the source began its year on 25 March, check that the
+  year is the one that began on 1 January;
+- do the same wherever a date is held: the bounds of a timespan, an
+  `edtfString`, the period a dataset covers, and the dates of its sources.
 
 Nothing in a file says how it was written, so no program can do this for you
 safely. Years of the common era, and dates given only to the year or month,
